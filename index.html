@@ -433,7 +433,7 @@ const CONFIG = {
   telephone: '+221 77 557 64 46',
   instagram: '',                     // lien complet, ex. https://www.instagram.com/afani
   devise: 'XOF', locale: 'fr-SN',
-  /* Bath & Body Works et White Barn : prix à l'unité, et prix spéciaux dès 2 ou 3 produits */
+  /* Soins Bath & Body Works (hors savons pour les mains) : prix à l'unité, et prix spéciaux dès 2 ou 3 produits */
   lots: { unite: 12500, duo: 23000, trio: 35500 },
   /* Stock disponible par marque (nombre d'articles) */
   stock: { bbw: 50, neutrogena: 4, alpen: 5, baobab: 1, jamieson: 5, davidstea: 3 },
@@ -486,19 +486,19 @@ const PRODUITS = [
     desc: 'Crème hydratation ultime pour le corps, au beurre de karité et à l’acide hyaluronique.' },
   { id: 'whiskey-reserve', nom: 'Whiskey Reserve', marque: MEN, cat: 'pour-lui', pool: 'bbw', lot: true, formats: [F.creme], imgs: ['whiskey-reserve'],
     desc: 'Crème hydratation ultime pour le corps, au beurre de karité et à l’acide hyaluronique.' },
-  { id: 'champagne-toast', nom: 'Champagne Toast', marque: 'White Barn', cat: 'savons', pool: 'bbw', lot: true, formats: [F.savon], imgs: ['champagne-toast'],
+  { id: 'champagne-toast', nom: 'Champagne Toast', marque: 'White Barn', cat: 'savons', pool: 'bbw', prix: 5000, formats: [F.savon], imgs: ['champagne-toast'],
     desc: 'Savon moussant doux pour les mains, pour la salle de bain ou la cuisine.' },
-  { id: 'lavender-bergamot', nom: 'Lavender Bergamot', marque: 'White Barn', cat: 'savons', pool: 'bbw', lot: true, formats: [F.savon], imgs: ['lavender-bergamot'],
+  { id: 'lavender-bergamot', nom: 'Lavender Bergamot', marque: 'White Barn', cat: 'savons', pool: 'bbw', prix: 5000, formats: [F.savon], imgs: ['lavender-bergamot'],
     desc: 'Lavande et bergamote, dans un savon moussant doux pour les mains.' },
-  { id: 'crisp-morning-air', nom: 'Crisp Morning Air', marque: 'White Barn', cat: 'savons', pool: 'bbw', lot: true, formats: [F.savon], imgs: ['crisp-morning-air'],
+  { id: 'crisp-morning-air', nom: 'Crisp Morning Air', marque: 'White Barn', cat: 'savons', pool: 'bbw', prix: 5000, formats: [F.savon], imgs: ['crisp-morning-air'],
     desc: 'Un parfum frais et propre, dans un savon moussant doux pour les mains.' },
-  { id: 'vanilla-birch', nom: 'Vanilla Birch', marque: BBW, cat: 'savons', pool: 'bbw', lot: true, badge: 'Édition hiver', formats: [F.savon], imgs: ['vanilla-birch'],
+  { id: 'vanilla-birch', nom: 'Vanilla Birch', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['vanilla-birch'],
     desc: 'Vanille et bouleau, dans un savon moussant habillé de motifs d’hiver.' },
-  { id: 'snow-day-snuggles', nom: 'Snow Day Snuggles', marque: BBW, cat: 'savons', pool: 'bbw', lot: true, badge: 'Édition hiver', formats: [F.savon], imgs: ['snow-day-snuggles'],
+  { id: 'snow-day-snuggles', nom: 'Snow Day Snuggles', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['snow-day-snuggles'],
     desc: 'Un savon moussant doux pour les mains, dans son flacon bleu nuit et or.' },
-  { id: 'twisted-peppermint', nom: 'Twisted Peppermint', marque: BBW, cat: 'savons', pool: 'bbw', lot: true, badge: 'Édition hiver', formats: [F.savon], imgs: ['twisted-peppermint'],
+  { id: 'twisted-peppermint', nom: 'Twisted Peppermint', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['twisted-peppermint'],
     desc: 'La menthe poivrée des fêtes, dans un savon moussant doux pour les mains.' },
-  { id: 'winter-candy-apple', nom: 'Winter Candy Apple', marque: BBW, cat: 'savons', pool: 'bbw', lot: true, badge: 'Édition hiver', formats: [F.savon], imgs: ['winter-candy-apple'],
+  { id: 'winter-candy-apple', nom: 'Winter Candy Apple', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['winter-candy-apple'],
     desc: 'Pomme d’amour d’hiver, dans un savon moussant doux pour les mains.' },
   { id: 'alpen-karite', nom: 'Gel douche karité et lait de chèvre', marque: 'Alpen Secrets', cat: 'nettoyants', pool: 'alpen', prix: 6500, formats: ['Flacon 500 ml'], imgs: ['alpen-karite'],
     desc: 'Nettoyant hydratant pour le corps au beurre de karité, avec lait de chèvre. Sans parabènes.' },
@@ -606,7 +606,7 @@ function add(id, format, qty, silent) {
   if (!silent) {
     const t = totals();
     let hint = '';
-    if (p.lot && t.n === 1) hint = ` Un 2e produit Bath & Body Works : duo à ${fmtS(CONFIG.lots.duo)}.`;
+    if (p.lot && t.n === 1) hint = ` Un 2e soin Bath & Body Works : duo à ${fmtS(CONFIG.lots.duo)}.`;
     else if (p.lot && t.n % 3 === 2) hint = ` Un 3e et c’est le trio à ${fmtS(CONFIG.lots.trio)}.`;
     toast(`${q > 1 ? q + ' × ' : ''}${p.nom} ajouté${q < qty ? ` (stock limité à ${q})` : ''}.${hint}`, true);
   }
@@ -674,7 +674,7 @@ function rowHTML(l, compact) {
   </div>`;
 }
 function sumHTML(t) {
-  const next = t.n === 1 ? `Ajoutez 1 produit Bath &amp; Body Works : le duo est à ${fmtS(CONFIG.lots.duo)}.` : t.n % 3 === 2 ? `Ajoutez 1 produit Bath &amp; Body Works : le trio est à ${fmtS(CONFIG.lots.trio)}.` : '';
+  const next = t.n === 1 ? `Ajoutez 1 soin Bath &amp; Body Works : le duo est à ${fmtS(CONFIG.lots.duo)}.` : t.n % 3 === 2 ? `Ajoutez 1 soin Bath &amp; Body Works : le trio est à ${fmtS(CONFIG.lots.trio)}.` : '';
   return `${next ? `<div class="nudge">${next}</div>` : ''}<div class="sum">
     <div><span>Sous-total</span><span class="nowrap">${fmt(t.sub)}</span></div>
     ${t.disc ? `<div class="disc"><span>Prix ${lotLabel(t)} Bath &amp; Body Works</span><span class="nowrap">−${fmt(t.disc)}</span></div>` : ''}
@@ -737,7 +737,7 @@ function offerHTML() {
         <div class="tier"><span>À l’unité</span><b>${fmt(L.unite)}</b><small>Un produit au choix</small></div>
         <div class="tier"><span>Duo</span><b>${fmt(L.duo)}</b><small>2 produits au choix</small><em>${fmt(2 * L.unite - L.duo)} d’économie</em></div>
         <div class="tier best"><span>Trio</span><b>${fmt(L.trio)}</b><small>Brume + lait ou crème + gel douche ou brume</small><em>${fmt(3 * L.unite - L.trio)} d’économie</em></div></div>
-      <p>Le prix duo ou trio s’applique automatiquement dans votre panier dès 2 ou 3 produits Bath &amp; Body Works et White Barn, toutes gammes confondues.</p>
+      <p>Le prix duo ou trio s’applique automatiquement dans votre panier dès 2 ou 3 brumes, crèmes, laits, gels douche ou soins pour lui Bath &amp; Body Works, toutes gammes confondues. Les savons pour les mains sont vendus à l’unité.</p>
       <div class="actions"><a class="btn" href="#soins-parfumes">Composer mon trio</a></div></div></div></section>`;
 }
 function stepsHTML() {
@@ -925,7 +925,7 @@ function vContact() {
 }
 const FAQ = () => [
   ['Comment passer commande ?', 'Ajoutez vos produits au panier, ouvrez « Mon panier » puis « Passer la commande ». Indiquez votre nom, votre numéro et votre quartier, et envoyez le message WhatsApp préparé pour vous. Nous vous répondons pour confirmer.'],
-  ['Comment fonctionnent les prix duo et trio ?', `Chaque produit Bath & Body Works ou White Barn coûte ${fmt(CONFIG.lots.unite)}. Dès 2 produits, vous payez ${fmt(CONFIG.lots.duo)} les deux, et dès 3 produits ${fmt(CONFIG.lots.trio)} les trois. Le calcul se fait automatiquement dans votre panier, toutes gammes confondues.`],
+  ['Comment fonctionnent les prix duo et trio ?', `Chaque brume, crème, lait, gel douche ou soin pour lui Bath & Body Works coûte ${fmt(CONFIG.lots.unite)}. Dès 2 produits, vous payez ${fmt(CONFIG.lots.duo)} les deux, et dès 3 produits ${fmt(CONFIG.lots.trio)} les trois. Le calcul se fait automatiquement dans votre panier, toutes gammes confondues. Les savons pour les mains sont à ${fmt(5000)} l’unité, sans prix duo ni trio.`],
   ['Pourquoi certains prix sont « sur demande » ?', 'Les prix des vitamines Jamieson varient selon l’arrivage. Ajoutez-les à votre panier ou cliquez sur « Demander le prix » : nous vous répondons avec le prix avant toute validation.'],
   ['Comment se passe la livraison ?', 'Nous livrons à domicile ou vous pouvez retirer votre commande. Les frais dépendent de votre quartier et sont confirmés avant le paiement.'],
   ['Quels moyens de paiement acceptez-vous ?', payText() + '.'],
