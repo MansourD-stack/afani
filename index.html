@@ -8,8 +8,8 @@
 <meta name="description" content="Boutique · Soins du corps · Équilibre santé">
 <meta property="og:site_name" content="AFANI">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mansourd-stack.github.io/afani/img/afani-logo-apercu.jpg">
-<meta property="og:image:secure_url" content="https://mansourd-stack.github.io/afani/img/afani-logo-apercu.jpg">
+<meta property="og:image" content="https://mansourd-stack.github.io/afani/img/afani-apercu-seve.jpg">
+<meta property="og:image:secure_url" content="https://mansourd-stack.github.io/afani/img/afani-apercu-seve.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,14 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AFANI">
 <meta name="twitter:description" content="Boutique · Soins du corps · Équilibre santé">
-<meta name="twitter:image" content="https://mansourd-stack.github.io/afani/img/afani-logo-apercu.jpg">
+<meta name="twitter:image" content="https://mansourd-stack.github.io/afani/img/afani-apercu-seve.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
 <meta name="author" content="Mamadou Mansour Diop">
 <meta name="copyright" content="© 2026 Mamadou Mansour Diop">
 <!-- AFANI · Site réalisé par Mamadou Mansour Diop. © 2026 Mamadou Mansour Diop. Tous droits réservés. -->
-<link rel="icon" type="image/png" href="img/afani-icone.png">
-<link rel="apple-touch-icon" href="img/afani-icone.png">
+<link rel="icon" type="image/png" href="img/afani-favicon.png">
+<link rel="apple-touch-icon" href="img/afani-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
@@ -66,9 +66,8 @@ p{margin:0 0 1em}
 .top{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:74px}
 .brand{display:flex;align-items:center;gap:12px;justify-self:start}
-.brand-mark{width:60px;height:32px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--gold);flex:none}
-.brand-mark img{width:100%;height:100%;object-fit:cover}
-.brand b{display:block;font:600 26px/1 var(--serif);letter-spacing:.1em}
+.brand-drop{height:38px;width:auto;flex:none}
+.brand-name{height:21px;width:auto;flex:none}
 .nav{display:flex;gap:40px;font-size:14.5px;color:#544e44;font-weight:700}
 .nav a{position:relative;padding:10px 0;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
@@ -230,7 +229,7 @@ p{margin:0 0 1em}
 .steps p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
 .about-img{padding:0}
-.about-img img{width:100%;height:auto}
+.about-img img{width:100%;max-width:440px;height:auto;display:block;margin-inline:auto}
 .faq{max-width:840px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font:600 21px/1.25 var(--serif)}
@@ -309,7 +308,9 @@ textarea.inp{min-height:90px;resize:vertical}
 /* pied de page */
 .footer{border-top:1px solid var(--line);padding-block:36px;font-size:13px;color:var(--muted)}
 .footer-in{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
-.footer strong{display:block;font:600 24px var(--serif);color:var(--ink);letter-spacing:.06em;margin-bottom:6px}
+.footer strong{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.foot-brand img:first-child{height:30px;width:auto}
+.foot-brand img:last-child{height:18px;width:auto}
 .footer h4{margin:0 0 8px;color:var(--ink);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .footer p{margin:0 0 6px;line-height:1.65}
 .footer a:hover{color:var(--ink);text-decoration:underline}
@@ -393,7 +394,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#accueil" aria-label="AFANI, accueil"><span class="brand-mark"><img id="markImg" alt="" width="60" height="32"></span><b>AFANI</b></a>
+    <a class="brand" href="#accueil" aria-label="AFANI, accueil"><img id="markImg" class="brand-drop" alt="" width="28" height="38"><img id="nameImg" class="brand-name" alt="AFANI" width="93" height="21"></a>
     <nav class="nav" aria-label="Navigation"><a href="#boutique" data-nav="boutique">La boutique</a><a href="#soins-du-corps" data-nav="soins-du-corps">Soins du corps</a><a href="#equilibre-et-vitalite" data-nav="equilibre-et-vitalite">Équilibre et vitalité</a></nav>
     <div class="top-actions"><button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Ma commande</span><span class="n" id="cartCount" aria-live="polite">0</span></button></div>
   </div>
@@ -404,7 +405,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <footer class="footer">
   <div class="wrap">
     <div class="footer-in">
-      <div><strong>AFANI</strong><p>Beauté · soins · bien-être</p><p id="footContact"></p></div>
+      <div><strong class="foot-brand"><img id="footDrop" alt="" width="22" height="30"><img id="footName" alt="AFANI" width="80" height="18"></strong><p>Beauté &amp; vitalité</p><p id="footContact"></p></div>
       <div><h4>Boutique</h4><div id="footCats"></div></div>
       <div><h4>Commander</h4><p><a href="#panier">Mon panier</a></p><p><a href="#commande">Passer commande</a></p><p><a href="#offres">Unité, duo et trio</a></p><p id="footPay"></p></div>
       <div><h4>Aide</h4><p><a href="#faq">Questions fréquentes</a></p><p><a href="#contact">Contact</a></p><p><a href="#a-propos">À propos</a></p></div>
@@ -525,7 +526,7 @@ const PRODUITS = [
   { id: 'huile-baobab', nom: 'Huile de baobab', marque: 'Optimus.D', cat: 'huiles', pool: 'tout', prix: 3000, formats: ['Flacon 100 ml'], imgs: ['huile-baobab'],
     desc: 'Huile de baobab pour la peau et les cheveux.' }
 ];
-const IMG = {"afani-embleme": "img/afani-embleme.webp", "afani-logo": "img/afani-logo.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "huile-baobab": "img/huile-baobab.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
+const IMG = {"afani-goutte": "img/afani-goutte.webp", "afani-logo-seve": "img/afani-logo-seve.webp", "afani-nom": "img/afani-nom.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "huile-baobab": "img/huile-baobab.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
 
 /* =====================================================================
    OUTILS
@@ -725,7 +726,7 @@ function vHome() {
       <div><div class="eyebrow">À propos</div><h2 id="h-about">AFANI, des essentiels à offrir ou à s’offrir.</h2>
         <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines, des thés et des huiles naturelles.</p>
         <div class="actions"><a class="btn ghost" href="#a-propos">Notre histoire</a><a class="btn ghost" href="#faq">Questions fréquentes</a></div></div>
-      <div class="about-img"><img src="${pic('afani-logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></div></section>`
+      <div class="about-img"><img src="${pic('afani-logo-seve')}" alt="Logo AFANI : une goutte rose avec une jeune pousse verte, le nom AFANI et la mention Beauté et vitalité, sur fond vert"></div></div></section>`
   };
 }
 function offerHTML() {
@@ -944,7 +945,7 @@ function vAbout() {
         <p>Notre emblème, deux mains entrelacées, dit ce que nous aimons faire : prendre soin, et vous conseiller pour trouver le bon produit ou le bon cadeau.</p>
         <p>AFANI est un revendeur indépendant : nous sélectionnons les produits de marques que vous aimez et vous les proposons avec un service simple, par message.</p>
         <div class="actions"><a class="btn" href="#boutique">Voir la boutique</a><a class="btn ghost" href="#contact">Nous contacter</a></div></div>
-      <div class="about-img"><img src="${pic('afani-logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></section>` };
+      <div class="about-img"><img src="${pic('afani-logo-seve')}" alt="Logo AFANI : une goutte rose avec une jeune pousse verte, le nom AFANI et la mention Beauté et vitalité, sur fond vert"></div></section>` };
 }
 function vAdmin() {
   const pools = Object.keys(POOLS);
@@ -1129,7 +1130,8 @@ window.addEventListener('hashchange', () => { closeAll(); render(); });
 /* =====================================================================
    DÉMARRAGE
    ===================================================================== */
-$('#markImg').src = pic('afani-embleme');
+$('#markImg').src = $('#footDrop').src = pic('afani-goutte');
+$('#nameImg').src = $('#footName').src = pic('afani-nom');
 $('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Unité, duo et trio']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
 $('#footPay').textContent = 'Paiement : ' + payText() + '.';
 $('#footContact').innerHTML = `Téléphone et WhatsApp :<br><b style="color:var(--ink)">${esc(CONFIG.telephone)}</b><br><a href="${waLink('Bonjour AFANI, ')}" target="_blank" rel="noopener" style="text-decoration:underline">Écrire sur WhatsApp</a>${CONFIG.instagram ? `<br><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
