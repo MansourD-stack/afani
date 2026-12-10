@@ -791,7 +791,7 @@ function drawGrid(gid) {
     if (gid || !secs) return secs;
     return `<div class="grp" id="grp-${g[0]}"><div class="sec-title"><h2>${esc(g[1])}</h2><a class="btn ghost" href="#${g[0]}">Voir ${esc(g[1].toLowerCase())}</a></div>${secs}</div>`;
   }).join('');
-  $('#count').textContent = `${n} produit${n > 1 ? 's' : ''}${q ? ` pour « ${S.q.trim()} »` : ''}`;
+  $('#count').textContent = q ? `${n} produit${n > 1 ? 's' : ''} pour « ${S.q.trim()} »` : `${stockOf('tout')} articles disponibles`;  // sans recherche : le stock affiché
   $('#secs').innerHTML = n ? html : `<div class="empty"><span>Aucun produit ne correspond à votre recherche.</span><button class="btn ghost" type="button" id="clearSearch">Effacer la recherche</button></div>`;
 }
 function crumbs(items) { return `<nav class="crumbs" aria-label="Fil d’Ariane">${items.filter(Boolean).map((c, i) => (i ? '<span aria-hidden="true">/</span>' : '') + (c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : `<span aria-current="page">${esc(c[0])}</span>`)).join('')}</nav>`; }
