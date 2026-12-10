@@ -442,7 +442,7 @@ const CONFIG = {
 };
 const POOLS = { bbw: 'Bath & Body Works', neutrogena: 'Neutrogena', alpen: 'Alpen Secrets', baobab: 'Huile de baobab', jamieson: 'Vitamines Jamieson', davidstea: 'Thés DAVIDsTEA' };
 const CATS = [
-  ['soins-parfumes', 'Soins parfumés', 'Brumes, crèmes, laits et gels douche Bath & Body Works.'],
+  ['soins-parfumes', 'Brumes et crèmes', 'Brumes, crèmes, laits et gels douche Bath & Body Works.'],
   ['pour-lui', 'Pour lui', 'La gamme The Men’s Shop : crèmes pour le corps et sprays déodorants.'],
   ['savons', 'Savons pour les mains', 'Savons moussants Bath & Body Works et White Barn, 259 ml.'],
   ['nettoyants', 'Gels douche et savons', 'Gels douche Alpen Secrets et savon visage Neutrogena.'],
@@ -452,7 +452,7 @@ const CATS = [
 ];
 /* Les deux univers de la boutique et leurs rayons */
 const GROUPS = [
-  ['soins-du-corps', 'Soins du corps', 'Soins parfumés Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles']],
+  ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles']],
   ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes']]
 ];
 const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
@@ -708,7 +708,7 @@ function vHome() {
           <a class="btn go" href="#${g[0]}">Voir les ${nb(g)} produits</a></div></article>`).join('')}</div>
     </section>
     <section class="wrap section" style="padding-top:0" aria-labelledby="h-coeur">
-      <div class="section-head"><div><div class="eyebrow">Soins du corps</div><h2 id="h-coeur">Les incontournables</h2></div><a class="btn ghost" href="#soins-parfumes">Tous les soins parfumés</a></div>
+      <div class="section-head"><div><div class="eyebrow">Soins du corps</div><h2 id="h-coeur">Les incontournables</h2></div><a class="btn ghost" href="#soins-du-corps">Tous les soins du corps</a></div>
       <div class="grid">${coeur.map(card).join('')}</div>
     </section>
     ${offerHTML()}
