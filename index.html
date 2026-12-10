@@ -8,8 +8,8 @@
 <meta name="description" content="Boutique · Soins du corps · Équilibre santé">
 <meta property="og:site_name" content="AFANI">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mansourd-stack.github.io/afani/img/afani-marque.jpg">
-<meta property="og:image:secure_url" content="https://mansourd-stack.github.io/afani/img/afani-marque.jpg">
+<meta property="og:image" content="https://mansourd-stack.github.io/afani/img/afani-logo-apercu.jpg">
+<meta property="og:image:secure_url" content="https://mansourd-stack.github.io/afani/img/afani-logo-apercu.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AFANI">
 <meta name="twitter:description" content="Boutique · Soins du corps · Équilibre santé">
-<meta name="twitter:image" content="https://mansourd-stack.github.io/afani/img/afani-marque.jpg">
+<meta name="twitter:image" content="https://mansourd-stack.github.io/afani/img/afani-logo-apercu.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f5ef">
 <meta name="author" content="Mamadou Mansour Diop">
@@ -66,7 +66,7 @@ p{margin:0 0 1em}
 .top{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:74px}
 .brand{display:flex;align-items:center;gap:12px;justify-self:start}
-.brand-mark{width:46px;height:32px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--gold);flex:none}
+.brand-mark{width:60px;height:32px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--gold);flex:none}
 .brand-mark img{width:100%;height:100%;object-fit:cover}
 .brand b{display:block;font:600 26px/1 var(--serif);letter-spacing:.1em}
 .nav{display:flex;gap:40px;font-size:14.5px;color:#544e44;font-weight:700}
@@ -229,7 +229,7 @@ p{margin:0 0 1em}
 .steps h3{font-size:25px;margin-bottom:6px}
 .steps p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
-.about-img{background:#fff;padding:clamp(16px,3vw,32px);border:1px solid var(--line)}
+.about-img{padding:0}
 .about-img img{width:100%;height:auto}
 .faq{max-width:840px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -393,7 +393,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#accueil" aria-label="AFANI, accueil"><span class="brand-mark"><img id="markImg" alt="" width="46" height="32"></span><b>AFANI</b></a>
+    <a class="brand" href="#accueil" aria-label="AFANI, accueil"><span class="brand-mark"><img id="markImg" alt="" width="60" height="32"></span><b>AFANI</b></a>
     <nav class="nav" aria-label="Navigation"><a href="#boutique" data-nav="boutique">La boutique</a><a href="#soins-du-corps" data-nav="soins-du-corps">Soins du corps</a><a href="#equilibre-et-vitalite" data-nav="equilibre-et-vitalite">Équilibre et vitalité</a></nav>
     <div class="top-actions"><button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Ma commande</span><span class="n" id="cartCount" aria-live="polite">0</span></button></div>
   </div>
@@ -436,7 +436,7 @@ const CONFIG = {
   /* Soins Bath & Body Works (hors savons pour les mains) : prix à l'unité, et prix spéciaux dès 2 ou 3 produits */
   lots: { unite: 12500, duo: 23000, trio: 35500 },
   /* Stock disponible par marque (nombre d'articles) */
-  stock: { bbw: 100, neutrogena: 100, alpen: 100, baobab: 100, jamieson: 100, davidstea: 100 },
+  stock: { tout: 100 },              // stock disponible, tous articles confondus (affiché sur l'accueil)
   stockFaible: 0,                    // 0 : pas de décompte affiché, seulement « En stock » ou « Épuisé »
   livraison: [
     { id: 'livraison', nom: 'Livraison', info: 'Frais selon votre quartier, confirmés sur WhatsApp.' },
@@ -444,7 +444,7 @@ const CONFIG = {
   ],
   paiements: ['Wave', 'Orange Money', 'Espèces à la livraison']
 };
-const POOLS = { bbw: 'Bath & Body Works', neutrogena: 'Neutrogena', alpen: 'Alpen Secrets', baobab: 'Huile de baobab', jamieson: 'Vitamines Jamieson', davidstea: 'Thés DAVIDsTEA' };
+const POOLS = { tout: 'Tous les articles' };
 const CATS = [
   ['soins-parfumes', 'Brumes et crèmes', ''],
   ['pour-lui', 'Pour lui', 'La gamme The Men’s Shop : crèmes pour le corps et sprays déodorants.'],
@@ -466,63 +466,63 @@ const VIT = 'Complément alimentaire : respectez la dose indiquée sur l’étiq
 /* lot: true = prix Bath & Body Works (unité, duo, trio) ; prix: null = prix sur demande.
    imgs = photos de la fiche ; fimg = photo affichée selon le format choisi. */
 const PRODUITS = [
-  { id: 'into-the-night', nom: 'Into the Night', marque: BBW, cat: 'soins-parfumes', pool: 'bbw', lot: true, badge: 'Trio complet', formats: [F.creme, F.brume, F.gel], imgs: ['into-the-night'],
+  { id: 'into-the-night', nom: 'Into the Night', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, badge: 'Trio complet', formats: [F.creme, F.brume, F.gel], imgs: ['into-the-night'],
     desc: 'La gamme complète : crème hydratation ultime au beurre de karité et à l’acide hyaluronique, brume parfumée et gel douche.' },
-  { id: 'in-the-stars', nom: 'In the Stars', marque: BBW, cat: 'soins-parfumes', pool: 'bbw', lot: true, formats: [F.brume, F.creme], imgs: ['in-the-stars', 'in-the-stars-brume'], fimg: { [F.brume]: 'in-the-stars-brume', [F.creme]: 'in-the-stars' },
+  { id: 'in-the-stars', nom: 'In the Stars', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['in-the-stars', 'in-the-stars-brume'], fimg: { [F.brume]: 'in-the-stars-brume', [F.creme]: 'in-the-stars' },
     desc: 'Une brume parfumée et une crème pour le corps hydratation ultime, au beurre de karité et à l’acide hyaluronique.' },
-  { id: 'warm-vanilla-sugar', nom: 'Warm Vanilla Sugar', marque: BBW, cat: 'soins-parfumes', pool: 'bbw', lot: true, formats: [F.creme, F.lait], imgs: ['warm-vanilla-sugar', 'wvs-creme', 'wvs-lait', 'wvs-creme-2'], fimg: { [F.creme]: 'wvs-creme', [F.lait]: 'wvs-lait' },
+  { id: 'warm-vanilla-sugar', nom: 'Warm Vanilla Sugar', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.creme, F.lait], imgs: ['warm-vanilla-sugar', 'wvs-creme', 'wvs-lait', 'wvs-creme-2'], fimg: { [F.creme]: 'wvs-creme', [F.lait]: 'wvs-lait' },
     desc: 'Un parfum vanillé et gourmand : crème hydratation ultime au beurre de karité et à l’acide hyaluronique, ou lait pour le corps au beurre de karité et à l’huile de coco.', note: 'L’emballage de la crème peut varier selon l’arrivage.' },
-  { id: 'touch-of-gold', nom: 'Touch of Gold', marque: BBW, cat: 'soins-parfumes', pool: 'bbw', lot: true, formats: [F.brume, F.creme], imgs: ['touch-of-gold', 'touch-of-gold-brume', 'touch-of-gold-creme'], fimg: { [F.brume]: 'touch-of-gold-brume', [F.creme]: 'touch-of-gold-creme' },
+  { id: 'touch-of-gold', nom: 'Touch of Gold', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['touch-of-gold', 'touch-of-gold-brume', 'touch-of-gold-creme'], fimg: { [F.brume]: 'touch-of-gold-brume', [F.creme]: 'touch-of-gold-creme' },
     desc: 'Une brume parfumée pour le corps et les cheveux, et une crème hydratation ultime au beurre de karité, dans un habillage doré.' },
-  { id: 'summer-in-amalfi', nom: 'Summer in Amalfi', marque: BBW, cat: 'soins-parfumes', pool: 'bbw', lot: true, formats: [F.brume, F.creme], imgs: ['summer-in-amalfi'],
+  { id: 'summer-in-amalfi', nom: 'Summer in Amalfi', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['summer-in-amalfi'],
     desc: 'Une brume parfumée et une crème hydratation ultime assorties, pour un duo complet.' },
-  { id: 'at-the-beach', nom: 'At the Beach', marque: BBW, cat: 'soins-parfumes', pool: 'bbw', lot: true, formats: [F.brume], imgs: ['at-the-beach'],
+  { id: 'at-the-beach', nom: 'At the Beach', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume], imgs: ['at-the-beach'],
     desc: 'Une brume parfumée légère, à vaporiser sur la peau tout au long de la journée.' },
-  { id: 'vanilla-noir', nom: 'Vanilla Noir', marque: MEN, cat: 'pour-lui', pool: 'bbw', lot: true, formats: [F.creme, F.spray], imgs: ['vanilla-noir'],
+  { id: 'vanilla-noir', nom: 'Vanilla Noir', marque: MEN, cat: 'pour-lui', pool: 'tout', lot: true, formats: [F.creme, F.spray], imgs: ['vanilla-noir'],
     desc: 'Une note vanillée et boisée pour homme, en crème hydratation ultime ou en spray déodorant pour le corps.' },
-  { id: 'noir', nom: 'Noir', marque: MEN, cat: 'pour-lui', pool: 'bbw', lot: true, formats: [F.spray, F.creme], imgs: ['noir'],
+  { id: 'noir', nom: 'Noir', marque: MEN, cat: 'pour-lui', pool: 'tout', lot: true, formats: [F.spray, F.creme], imgs: ['noir'],
     desc: 'Le classique pour homme, en spray déodorant pour le corps ou en crème hydratation ultime.' },
-  { id: 'into-orbit', nom: 'Into Orbit', marque: MEN, cat: 'pour-lui', pool: 'bbw', lot: true, formats: [F.creme], imgs: ['into-orbit'],
+  { id: 'into-orbit', nom: 'Into Orbit', marque: MEN, cat: 'pour-lui', pool: 'tout', lot: true, formats: [F.creme], imgs: ['into-orbit'],
     desc: 'Crème hydratation ultime pour le corps, au beurre de karité et à l’acide hyaluronique.' },
-  { id: 'whiskey-reserve', nom: 'Whiskey Reserve', marque: MEN, cat: 'pour-lui', pool: 'bbw', lot: true, formats: [F.creme], imgs: ['whiskey-reserve'],
+  { id: 'whiskey-reserve', nom: 'Whiskey Reserve', marque: MEN, cat: 'pour-lui', pool: 'tout', lot: true, formats: [F.creme], imgs: ['whiskey-reserve'],
     desc: 'Crème hydratation ultime pour le corps, au beurre de karité et à l’acide hyaluronique.' },
-  { id: 'champagne-toast', nom: 'Champagne Toast', marque: 'White Barn', cat: 'savons', pool: 'bbw', prix: 5000, formats: [F.savon], imgs: ['champagne-toast'],
+  { id: 'champagne-toast', nom: 'Champagne Toast', marque: 'White Barn', cat: 'savons', pool: 'tout', prix: 5000, formats: [F.savon], imgs: ['champagne-toast'],
     desc: 'Savon moussant doux pour les mains, pour la salle de bain ou la cuisine.' },
-  { id: 'lavender-bergamot', nom: 'Lavender Bergamot', marque: 'White Barn', cat: 'savons', pool: 'bbw', prix: 5000, formats: [F.savon], imgs: ['lavender-bergamot'],
+  { id: 'lavender-bergamot', nom: 'Lavender Bergamot', marque: 'White Barn', cat: 'savons', pool: 'tout', prix: 5000, formats: [F.savon], imgs: ['lavender-bergamot'],
     desc: 'Lavande et bergamote, dans un savon moussant doux pour les mains.' },
-  { id: 'crisp-morning-air', nom: 'Crisp Morning Air', marque: 'White Barn', cat: 'savons', pool: 'bbw', prix: 5000, formats: [F.savon], imgs: ['crisp-morning-air'],
+  { id: 'crisp-morning-air', nom: 'Crisp Morning Air', marque: 'White Barn', cat: 'savons', pool: 'tout', prix: 5000, formats: [F.savon], imgs: ['crisp-morning-air'],
     desc: 'Un parfum frais et propre, dans un savon moussant doux pour les mains.' },
-  { id: 'vanilla-birch', nom: 'Vanilla Birch', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['vanilla-birch'],
+  { id: 'vanilla-birch', nom: 'Vanilla Birch', marque: BBW, cat: 'savons', pool: 'tout', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['vanilla-birch'],
     desc: 'Vanille et bouleau, dans un savon moussant habillé de motifs d’hiver.' },
-  { id: 'snow-day-snuggles', nom: 'Snow Day Snuggles', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['snow-day-snuggles'],
+  { id: 'snow-day-snuggles', nom: 'Snow Day Snuggles', marque: BBW, cat: 'savons', pool: 'tout', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['snow-day-snuggles'],
     desc: 'Un savon moussant doux pour les mains, dans son flacon bleu nuit et or.' },
-  { id: 'twisted-peppermint', nom: 'Twisted Peppermint', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['twisted-peppermint'],
+  { id: 'twisted-peppermint', nom: 'Twisted Peppermint', marque: BBW, cat: 'savons', pool: 'tout', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['twisted-peppermint'],
     desc: 'La menthe poivrée des fêtes, dans un savon moussant doux pour les mains.' },
-  { id: 'winter-candy-apple', nom: 'Winter Candy Apple', marque: BBW, cat: 'savons', pool: 'bbw', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['winter-candy-apple'],
+  { id: 'winter-candy-apple', nom: 'Winter Candy Apple', marque: BBW, cat: 'savons', pool: 'tout', prix: 5000, badge: 'Édition hiver', formats: [F.savon], imgs: ['winter-candy-apple'],
     desc: 'Pomme d’amour d’hiver, dans un savon moussant doux pour les mains.' },
-  { id: 'alpen-karite', nom: 'Gel douche karité et lait de chèvre', marque: 'Alpen Secrets', cat: 'nettoyants', pool: 'alpen', prix: 6500, formats: ['Flacon 500 ml'], imgs: ['alpen-karite'],
+  { id: 'alpen-karite', nom: 'Gel douche karité et lait de chèvre', marque: 'Alpen Secrets', cat: 'nettoyants', pool: 'tout', prix: 6500, formats: ['Flacon 500 ml'], imgs: ['alpen-karite'],
     desc: 'Nettoyant hydratant pour le corps au beurre de karité, avec lait de chèvre. Sans parabènes.' },
-  { id: 'alpen-lait-chevre', nom: 'Gel douche lait de chèvre et amande', marque: 'Alpen Secrets', cat: 'nettoyants', pool: 'alpen', prix: 6500, formats: ['Flacon 500 ml'], imgs: ['alpen-lait-chevre'],
+  { id: 'alpen-lait-chevre', nom: 'Gel douche lait de chèvre et amande', marque: 'Alpen Secrets', cat: 'nettoyants', pool: 'tout', prix: 6500, formats: ['Flacon 500 ml'], imgs: ['alpen-lait-chevre'],
     desc: 'Nettoyant hydratant pour le corps au lait de chèvre et à l’huile d’amande. Sans parabènes.' },
-  { id: 'neutrogena', nom: 'Savon transparent pour le visage', marque: 'Neutrogena', cat: 'nettoyants', pool: 'neutrogena', prix: 7500, formats: ['Boîte de 3 × 100 g'], imgs: ['neutrogena'],
+  { id: 'neutrogena', nom: 'Savon transparent pour le visage', marque: 'Neutrogena', cat: 'nettoyants', pool: 'tout', prix: 7500, formats: ['Boîte de 3 × 100 g'], imgs: ['neutrogena'],
     desc: 'Le savon transparent formule originale, non parfumé, pour le visage.' },
-  { id: 'jamieson-citrate-d3', nom: 'Citrate de calcium + D3 250 mg', marque: 'Jamieson', cat: 'vitamines', pool: 'jamieson', prix: null, formats: ['120 caplets'], imgs: ['jamieson-citrate-d3'],
+  { id: 'jamieson-citrate-d3', nom: 'Citrate de calcium + D3 250 mg', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['120 caplets'], imgs: ['jamieson-citrate-d3'],
     desc: 'Citrate de calcium associé à la vitamine D3, formule régulière facile à absorber.', note: VIT },
-  { id: 'jamieson-calcium', nom: 'Calcium Mega Cal 650 mg', marque: 'Jamieson', cat: 'vitamines', pool: 'jamieson', prix: null, formats: ['100 + 20 caplets mini-tab'], imgs: ['jamieson-calcium'],
+  { id: 'jamieson-calcium', nom: 'Calcium Mega Cal 650 mg', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['100 + 20 caplets mini-tab'], imgs: ['jamieson-calcium'],
     desc: 'Calcium 650 mg en petits caplets faciles à avaler, format prime avec 20 caplets offerts.', note: VIT },
-  { id: 'jamieson-d3', nom: 'Vitamine D3 1 000 UI', marque: 'Jamieson', cat: 'vitamines', pool: 'jamieson', prix: null, formats: ['500 gélules'], imgs: ['jamieson-d3'],
+  { id: 'jamieson-d3', nom: 'Vitamine D3 1 000 UI', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['500 gélules'], imgs: ['jamieson-d3'],
     desc: 'Vitamine D3 1 000 UI en gélules molles, grand format économique.', note: VIT },
-  { id: 'jamieson-multi-femmes', nom: 'Multi complète Femmes 50+', marque: 'Jamieson', cat: 'vitamines', pool: 'jamieson', prix: null, formats: ['115 caplets'], imgs: ['jamieson-multi-femmes'],
+  { id: 'jamieson-multi-femmes', nom: 'Multi complète Femmes 50+', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['115 caplets'], imgs: ['jamieson-multi-femmes'],
     desc: 'Multivitamines pour les femmes de 50 ans et plus, avec canneberge, lutéine et magnésium. Un caplet par jour.', note: VIT },
-  { id: 'jamieson-b100', nom: 'Complexe B100 ultra fort', marque: 'Jamieson', cat: 'vitamines', pool: 'jamieson', prix: null, formats: ['90 + 30 caplets'], imgs: ['jamieson-b100'],
+  { id: 'jamieson-b100', nom: 'Complexe B100 ultra fort', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['90 + 30 caplets'], imgs: ['jamieson-b100'],
     desc: 'Complexe de vitamines B à libération prolongée, format prime avec 30 caplets offerts.', note: VIT },
-  { id: 'valerian-nights', nom: 'Valerian Nights', marque: 'DAVIDsTEA', cat: 'thes', pool: 'davidstea', prix: 6500, formats: ['Boîte de 50 g, environ 20 tasses'], imgs: ['davidstea-valerian'],
+  { id: 'valerian-nights', nom: 'Valerian Nights', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de 50 g, environ 20 tasses'], imgs: ['davidstea-valerian'],
     desc: 'Une infusion du soir en feuilles, aux notes gourmandes de caramel et de noix de coco.' },
-  { id: 'elephants-memory', nom: 'Elephant’s Memory', marque: 'DAVIDsTEA', cat: 'thes', pool: 'davidstea', prix: 6500, formats: ['Boîte de thé en feuilles'], imgs: ['davidstea-elephant'],
+  { id: 'elephants-memory', nom: 'Elephant’s Memory', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de thé en feuilles'], imgs: ['davidstea-elephant'],
     desc: 'Un thé vert aux notes vives d’agrumes et d’orange sanguine, avec du romarin et une finale florale.' },
-  { id: 'blood-orange-boost', nom: 'Blood Orange Boost', marque: 'DAVIDsTEA', cat: 'thes', pool: 'davidstea', prix: 6500, formats: ['Boîte de 50 g'], imgs: ['davidstea-blood-orange'],
+  { id: 'blood-orange-boost', nom: 'Blood Orange Boost', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de 50 g'], imgs: ['davidstea-blood-orange'],
     desc: 'Thé vert en feuilles à l’orange sanguine (Super orange sanguine).' },
-  { id: 'huile-baobab', nom: 'Huile de baobab', marque: 'Optimus.D', cat: 'huiles', pool: 'baobab', prix: 3000, formats: ['Flacon 100 ml'], imgs: ['huile-baobab'],
+  { id: 'huile-baobab', nom: 'Huile de baobab', marque: 'Optimus.D', cat: 'huiles', pool: 'tout', prix: 3000, formats: ['Flacon 100 ml'], imgs: ['huile-baobab'],
     desc: 'Huile de baobab pour la peau et les cheveux.' }
 ];
 const IMG = {"alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "huile-baobab": "img/huile-baobab.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "logo": "img/logo.webp", "mark": "img/mark.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
@@ -594,7 +594,7 @@ function add(id, format, qty, silent) {
   if (!p) return 0;
   qty = Math.max(1, qty || 1);
   const room = left(p);
-  if (room <= 0) { toast(isOut(p) ? `${p.nom} est épuisé.` : `Stock atteint : ${stockOf(p.pool)} article${stockOf(p.pool) > 1 ? 's' : ''} ${POOLS[p.pool]} disponible${stockOf(p.pool) > 1 ? 's' : ''}, déjà dans votre panier.`); return 0; }
+  if (room <= 0) { toast(isOut(p) ? `${p.nom} est épuisé.` : `Stock atteint : ${stockOf(p.pool)} article${stockOf(p.pool) > 1 ? 's' : ''} disponible${stockOf(p.pool) > 1 ? 's' : ''}, déjà dans votre panier.`); return 0; }
   const q = Math.min(qty, room);
   format = format && p.formats.includes(format) ? format : p.formats[0];
   const key = id + '|' + format;
@@ -615,7 +615,7 @@ function add(id, format, qty, silent) {
 function setQty(key, q) {
   const l = S.cart.find((x) => x.key === key);
   if (!l) return;
-  if (q > l.qty) { const p = prod(l.id); if (left(p) <= 0) { toast(`Stock atteint pour ${POOLS[p.pool]} : ${stockOf(p.pool)} disponible${stockOf(p.pool) > 1 ? 's' : ''}.`); return; } }
+  if (q > l.qty) { const p = prod(l.id); if (left(p) <= 0) { toast(`Stock atteint : ${stockOf(p.pool)} article${stockOf(p.pool) > 1 ? 's' : ''} disponible${stockOf(p.pool) > 1 ? 's' : ''}.`); return; } }
   if (q <= 0) S.cart = S.cart.filter((x) => x.key !== key); else l.qty = Math.min(99, q);
   save(); updateCount(); renderDrawer();
   if (S.route === 'panier' || S.route === 'commande') render(true);
@@ -700,7 +700,7 @@ function vHome() {
         <h1 id="h1" tabindex="-1">Prendre soin de soi, naturellement.</h1>
         <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, vitamines, thés en feuilles et huile de baobab : une sélection à offrir ou à s’offrir.</p>
         <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir les duos et trios</a></div>
-        <div class="facts"><span><b>${all().length}</b>produits</span><span><b>${fmt(L.unite)}</b>l’unité Bath &amp; Body Works</span><span><b>WhatsApp</b>commande par message</span></div></div>
+        <div class="facts"><span><b>${stockOf('tout')}</b>articles disponibles</span><span><b>${fmt(L.unite)}</b>l’unité Bath &amp; Body Works</span><span><b>WhatsApp</b>commande par message</span></div></div>
       <div class="arch"><img src="${pic('hero')}" alt="Crèmes, lait corps et brumes parfumées Warm Vanilla Sugar, In the Stars et Touch of Gold"><div class="arch-note">Duo ${fmt(L.duo)}<small>Trio ${fmt(L.trio)} · Bath &amp; Body Works</small></div></div>
     </section>
     <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Vitamines · Thés en feuilles · Huile de baobab</div>
@@ -725,7 +725,7 @@ function vHome() {
       <div><div class="eyebrow">À propos</div><h2 id="h-about">AFANI, des essentiels à offrir ou à s’offrir.</h2>
         <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines, des thés et des huiles naturelles.</p>
         <div class="actions"><a class="btn ghost" href="#a-propos">Notre histoire</a><a class="btn ghost" href="#faq">Questions fréquentes</a></div></div>
-      <div class="about-img"><img src="${pic('logo')}" alt="Logo AFANI : le nom au-dessus de deux mains entrelacées dans un ovale"></div></div></section>`
+      <div class="about-img"><img src="${pic('logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></div></section>`
   };
 }
 function offerHTML() {
@@ -944,7 +944,7 @@ function vAbout() {
         <p>Notre emblème, deux mains entrelacées, dit ce que nous aimons faire : prendre soin, et vous conseiller pour trouver le bon produit ou le bon cadeau.</p>
         <p>AFANI est un revendeur indépendant : nous sélectionnons les produits de marques que vous aimez et vous les proposons avec un service simple, par message.</p>
         <div class="actions"><a class="btn" href="#boutique">Voir la boutique</a><a class="btn ghost" href="#contact">Nous contacter</a></div></div>
-      <div class="about-img"><img src="${pic('logo')}" alt="Logo AFANI : le nom au-dessus de deux mains entrelacées dans un ovale"></div></section>` };
+      <div class="about-img"><img src="${pic('logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></section>` };
 }
 function vAdmin() {
   const pools = Object.keys(POOLS);
