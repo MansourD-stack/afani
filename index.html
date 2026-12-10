@@ -7,8 +7,19 @@
 <meta name="theme-color" content="#f8f5ef">
 <meta name="author" content="Mamadou Mansour Diop">
 <meta name="copyright" content="© 2026 Mamadou Mansour Diop">
-<meta name="description" content="AFANI : soins parfumés Bath & Body Works, savons, gels douche, vitamines Jamieson, thés DAVIDsTEA et huile de baobab. Commande sur WhatsApp, prix en F CFA.">
 <title>AFANI</title>
+<meta property="og:site_name" content="AFANI">
+<meta property="og:title" content="AFANI">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mansourd-stack.github.io/afani/">
+<meta property="og:image" content="https://mansourd-stack.github.io/afani/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AFANI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AFANI">
+<meta name="twitter:image" content="https://mansourd-stack.github.io/afani/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='30' ry='22' fill='%23f8f5ef' stroke='%23566c55' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23566c55'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,33 +60,23 @@ p{margin:0 0 1em}
 
 /* en-tête */
 .top{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;align-items:center;gap:12px}
+.top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:74px}
+.brand{display:flex;align-items:center;gap:12px;justify-self:start}
 .brand-mark{width:46px;height:32px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--gold);flex:none}
 .brand-mark img{width:100%;height:100%;object-fit:cover}
-.brand b{display:block;font:600 25px/1 var(--serif);letter-spacing:.08em}
-.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.nav{display:flex;gap:24px;font-size:14px;color:#544e44;font-weight:600}
-.nav a:hover,.nav a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--gold)}
-.top-actions{display:flex;align-items:center;gap:8px}
-.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent}
-.burger svg{width:20px;height:20px;margin:auto}
+.brand b{display:block;font:600 26px/1 var(--serif);letter-spacing:.1em}
+.nav{display:flex;gap:40px;font-size:14.5px;color:#544e44;font-weight:700}
+.nav a{position:relative;padding:10px 0;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+.top-actions{display:flex;align-items:center;gap:8px;justify-self:end}
 .cart-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--ink);border-radius:999px;padding:0 16px;background:transparent;font-size:14px;font-weight:700}
 .cart-btn:hover{background:var(--ink);color:#fff}
 .cart-btn svg{width:18px;height:18px}
 .cart-btn .n{min-width:22px;height:22px;border-radius:999px;background:var(--green);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 6px}
 .bump{animation:bump .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes bump{40%{transform:scale(1.3)}}
-
-/* menu mobile */
-.menu{position:fixed;inset:0;z-index:45;background:var(--cream);padding:18px var(--gut) 30px;overflow:auto;transform:translateX(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
-.menu.on{transform:none;visibility:visible}
-.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.menu nav{display:grid}
-.menu nav a{font:500 30px/1.2 var(--serif);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.menu nav a small{font:700 12px var(--sans);color:var(--muted)}
-.menu .sub{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:18px;font-weight:700;font-size:14px}
-.menu .sub a{padding:8px 0}
 
 /* héros */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;padding-block:clamp(36px,6vw,76px) clamp(36px,5vw,60px)}
@@ -98,6 +99,27 @@ p{margin:0 0 1em}
 .page-head{padding-block:clamp(28px,4vw,52px) 22px}
 .page-head p{margin-top:10px}
 
+/* univers et sections */
+.unis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.uni{background:var(--paper);border:1px solid #eee8df;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transition:border-color .2s}
+.uni:hover{border-color:var(--gold)}
+.uni .pics{background:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:14px;gap:6px;min-height:240px}
+.uni .pics img{width:100%;height:220px;object-fit:contain}
+.uni .txt{padding:22px;display:flex;flex-direction:column;gap:10px}
+.uni h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05}
+.uni p{color:var(--muted);font-size:14px;margin:0}
+.uni .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.uni .subs a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#fff}
+.uni .subs a:hover{border-color:var(--ink)}
+.uni .go{margin-top:auto;align-self:flex-start}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sec-block{padding-top:34px;scroll-margin-top:6px}
+.sec-block:first-of-type{padding-top:6px}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.sec-title h2,.sec-title h3{font-size:clamp(26px,2.6vw,34px);margin:0}
+.sec-title small{color:var(--muted);font-size:13px}
+.grp{padding-top:44px}
+.grp>.sec-title h2{font-size:clamp(34px,3.6vw,48px)}
 /* catégories */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .cat{background:var(--paper);border:1px solid #eee8df;display:grid;grid-template-rows:auto 1fr;transition:border-color .2s}
@@ -297,8 +319,6 @@ textarea.inp{min-height:90px;resize:vertical}
 
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
-  .nav{display:none}
-  .burger{display:inline-grid}
   .hero{grid-template-columns:1fr}
   .hero h1{max-width:none}
   .arch{max-height:460px;justify-self:center;max-width:520px}
@@ -312,6 +332,20 @@ textarea.inp{min-height:90px;resize:vertical}
   .aside{position:static}
   .footer-in{grid-template-columns:1fr 1fr}
   .footer-in>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:118px}
+  .top-in{grid-template-columns:1fr auto;grid-template-areas:"b c" "n n";row-gap:0;min-height:0;padding-top:10px}
+  .brand{grid-area:b}
+  .top-actions{grid-area:c}
+  .nav{grid-area:n;justify-content:space-between;gap:10px;border-top:1px solid var(--line);margin-top:10px;font-size:13px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:11px 0}
+  .unis{grid-template-columns:1fr}
+  .uni{grid-template-columns:1fr}
+  .uni .pics{min-height:0;padding:16px 24px}
+  .uni .pics img{height:170px}
+  .uni .txt{padding:18px 18px 20px}
 }
 @media (max-width:600px){
   body{font-size:14.5px}
@@ -355,20 +389,11 @@ textarea.inp{min-height:90px;resize:vertical}
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <div style="display:flex;align-items:center;gap:10px">
-      <button class="burger" type="button" id="openMenu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-      <a class="brand" href="#accueil" aria-label="AFANI, accueil"><span class="brand-mark"><img id="markImg" alt="" width="46" height="32"></span><span><b>AFANI</b><small>Beauté · soins · bien-être</small></span></a>
-    </div>
-    <nav class="nav" aria-label="Navigation"><a href="#boutique" data-nav="boutique">La boutique</a><a href="#soins-parfumes" data-nav="soins-parfumes">Soins parfumés</a><a href="#vitamines" data-nav="vitamines">Vitamines</a><a href="#thes" data-nav="thes">Thés</a><a href="#offres" data-nav="offres">Duo &amp; trio</a><a href="#contact" data-nav="contact">Contact</a></nav>
+    <a class="brand" href="#accueil" aria-label="AFANI, accueil"><span class="brand-mark"><img id="markImg" alt="" width="46" height="32"></span><b>AFANI</b></a>
+    <nav class="nav" aria-label="Navigation"><a href="#boutique" data-nav="boutique">La boutique</a><a href="#soins-du-corps" data-nav="soins-du-corps">Soins du corps</a><a href="#equilibre-et-vitalite" data-nav="equilibre-et-vitalite">Équilibre et vitalité</a></nav>
     <div class="top-actions"><button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Ma commande</span><span class="n" id="cartCount" aria-live="polite">0</span></button></div>
   </div>
 </header>
-
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" inert>
-  <div class="menu-top"><a class="brand" href="#accueil"><span><b>AFANI</b></span></a><button class="x" type="button" data-close aria-label="Fermer le menu">×</button></div>
-  <nav id="menuLinks" aria-label="Menu"></nav>
-  <div class="sub"><a href="#panier">Mon panier</a><a href="#commande">Commander</a><a href="#offres">Duo et trio</a><a href="#faq">Questions fréquentes</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div>
-</div>
 
 <main id="app" tabindex="-1"></main>
 
@@ -425,6 +450,12 @@ const CATS = [
   ['thes', 'Thés et infusions', 'Thés et infusions en feuilles DAVIDsTEA.'],
   ['huiles', 'Huiles naturelles', 'Huile de baobab pour la peau et les cheveux.']
 ];
+/* Les deux univers de la boutique et leurs rayons */
+const GROUPS = [
+  ['soins-du-corps', 'Soins du corps', 'Soins parfumés Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles']],
+  ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes']]
+];
+const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
 const BBW = 'Bath & Body Works', MEN = 'The Men’s Shop';
 const F = { creme: 'Crème pour le corps 226 g', brume: 'Brume parfumée 236 ml', gel: 'Gel douche 295 ml', lait: 'Lait pour le corps 236 ml', spray: 'Spray déodorant 104 g', savon: 'Savon moussant 259 ml' };
 const VIT = 'Complément alimentaire : respectez la dose indiquée sur l’étiquette. Demandez conseil à un professionnel de santé en cas de grossesse, d’allaitement, de traitement en cours ou pour un enfant.';
@@ -524,6 +555,7 @@ const stockOf = (pool) => (OV.stock[pool] != null ? OV.stock[pool] : (CONFIG.sto
    ÉTAT
    ===================================================================== */
 const S = {
+  scope: null,
   sel: {}, img: {}, qty: 1, q: '', sort: 'sel', route: null, sent: false,
   cart: store.get('cart', []).filter((l) => l && prod(l.id) && l.qty > 0),
   client: store.get('client', { livraison: 'livraison', paiement: CONFIG.paiements[0] })
@@ -655,11 +687,12 @@ function vHome() {
   const L = CONFIG.lots;
   const coeur = ['into-the-night', 'in-the-stars', 'warm-vanilla-sugar', 'touch-of-gold'].map(prod);
   const nouveaux = ['valerian-nights', 'blood-orange-boost', 'jamieson-multi-femmes', 'jamieson-d3'].map(prod);
-  const tiles = { 'soins-parfumes': 'touch-of-gold', 'pour-lui': 'vanilla-noir', savons: 'champagne-toast', nettoyants: 'alpen-karite', vitamines: 'jamieson-multi-femmes', thes: 'davidstea-blood-orange', huiles: 'huile-baobab' };
+  const pics = { 'soins-du-corps': ['touch-of-gold', 'alpen-karite'], 'equilibre-et-vitalite': ['jamieson-multi-femmes', 'davidstea-blood-orange'] };
+  const nb = (g) => all().filter((p) => g[3].includes(p.cat)).length;
   return {
     title: '',
     html: `<section class="wrap hero" aria-labelledby="h1">
-      <div><div class="eyebrow">Soins parfumés · vitamines · thés</div>
+      <div><div class="eyebrow">Soins du corps · Équilibre et vitalité</div>
         <h1 id="h1" tabindex="-1">Prendre soin de soi, naturellement.</h1>
         <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, vitamines, thés en feuilles et huile de baobab : une sélection à offrir ou à s’offrir.</p>
         <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir les duos et trios</a></div>
@@ -668,17 +701,19 @@ function vHome() {
     </section>
     <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Vitamines · Thés en feuilles · Huile de baobab</div>
     <section class="wrap section" aria-labelledby="h-cats">
-      <div class="section-head"><div><div class="eyebrow">La boutique</div><h2 id="h-cats">Nos rayons</h2></div><a class="btn ghost" href="#boutique">Tout le catalogue</a></div>
-      <div class="cats">${CATS.map(([k, n]) => { const c = all().filter((p) => p.cat === k).length; return `<a class="cat" href="#${k}"><span class="ph"><img src="${pic(tiles[k])}" alt=""></span><div><b>${n}</b><small>${c} produit${c > 1 ? 's' : ''}</small></div></a>`; }).join('')}
-        <a class="cat" href="#offres" style="background:var(--sand)"><span class="ph" style="background:transparent"><img src="${pic('into-the-night')}" alt=""></span><div><b>Duo et trio</b><small>Dès ${fmtS(L.duo)}</small></div></a></div>
+      <div class="section-head"><div><div class="eyebrow">La boutique</div><h2 id="h-cats">Nos rayons</h2></div><a class="btn ghost" href="#boutique">Toute la boutique</a></div>
+      <div class="unis">${GROUPS.map((g) => `<article class="uni"><a class="pics" href="#${g[0]}" tabindex="-1" aria-hidden="true">${pics[g[0]].map((k) => `<img src="${pic(k)}" alt="">`).join('')}</a>
+        <div class="txt"><h3><a href="#${g[0]}">${esc(g[1])}</a></h3><p>${esc(g[2])}</p>
+          <div class="subs">${g[3].map((k) => `<a href="#${k}">${esc(catName(k))}</a>`).join('')}</div>
+          <a class="btn go" href="#${g[0]}">Voir les ${nb(g)} produits</a></div></article>`).join('')}</div>
     </section>
     <section class="wrap section" style="padding-top:0" aria-labelledby="h-coeur">
-      <div class="section-head"><div><div class="eyebrow">Soins parfumés</div><h2 id="h-coeur">Les incontournables</h2></div><a class="btn ghost" href="#soins-parfumes">Tous les soins parfumés</a></div>
+      <div class="section-head"><div><div class="eyebrow">Soins du corps</div><h2 id="h-coeur">Les incontournables</h2></div><a class="btn ghost" href="#soins-parfumes">Tous les soins parfumés</a></div>
       <div class="grid">${coeur.map(card).join('')}</div>
     </section>
     ${offerHTML()}
     <section class="wrap section" aria-labelledby="h-new">
-      <div class="section-head"><div><div class="eyebrow">Nouveau</div><h2 id="h-new">Vitamines et thés</h2></div><p>Les vitamines Jamieson sont à prix sur demande : ajoutez-les à votre commande, nous vous répondons avec le prix.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Nouveau</div><h2 id="h-new">Équilibre et vitalité</h2></div><a class="btn ghost" href="#equilibre-et-vitalite">Voir le rayon</a></div>
       <div class="grid">${nouveaux.map(card).join('')}</div>
     </section>
     ${stepsHTML()}
@@ -709,32 +744,50 @@ function stepsHTML() {
 }
 const payText = () => CONFIG.paiements.join(', ').replace(/, ([^,]*)$/, ' ou $1').replace('Espèces', 'espèces');
 
-function vShop(cat) {
-  const c = CATS.find((x) => x[0] === cat);
-  const title = c ? c[1] : 'La boutique';
-  const lead = c ? c[2] : 'Tous nos produits. Choisissez un rayon ou cherchez un parfum, une marque.';
+function vShop(gid, anchor) {
+  const g = GROUPS.find((x) => x[0] === gid);
+  S.scope = g ? g[0] : null;
+  const title = g ? g[1] : 'La boutique';
+  const lead = g ? g[2] : 'Tous nos produits, rangés par univers et par rayon.';
+  const chips = g ? g[3].map((k) => [k, catName(k), all().filter((p) => p.cat === k).length]) : GROUPS.map((x) => [x[0], x[1], all().filter((p) => x[3].includes(p.cat)).length]);
   return {
-    title,
-    html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], ['Boutique', c ? '#boutique' : ''], c ? [title, ''] : null])}<div class="eyebrow">${c ? 'Rayon' : 'Catalogue'}</div><h1 tabindex="-1">${esc(title)}</h1><p>${esc(lead)}</p></div>
+    title, anchor,
+    html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], g ? ['La boutique', '#boutique'] : null, [title, '']])}<h1 tabindex="-1">${esc(title)}</h1><p>${esc(lead)}</p></div>
     <section class="wrap" style="padding-bottom:60px">
-      <div class="tools"><div class="filters" role="navigation" aria-label="Rayons"><a class="filter" href="#boutique" ${!c ? 'aria-current="page"' : ''}>Tout voir <small>${all().length}</small></a>${CATS.map(([k, n]) => `<a class="filter" href="#${k}" ${k === cat ? 'aria-current="page"' : ''}>${n} <small>${all().filter((p) => p.cat === k).length}</small></a>`).join('')}</div>
+      <div class="tools"><div class="filters" role="navigation" aria-label="${g ? 'Rayons' : 'Univers'}">${chips.map(([k, n, c]) => `<a class="filter" href="#${k}" ${k === anchor ? 'aria-current="page"' : ''}>${esc(n)} <small>${c}</small></a>`).join('')}</div>
         <div class="tools-r"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="q">Rechercher</label><input id="q" type="search" placeholder="Rechercher…" value="${esc(S.q)}" autocomplete="off"></div>
           <label class="sr" for="sort">Trier</label><select class="sort" id="sort">${[['sel', 'Notre sélection'], ['asc', 'Prix croissant'], ['desc', 'Prix décroissant'], ['az', 'De A à Z']].map(([v, l]) => `<option value="${v}" ${S.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
       <p class="count" id="count" aria-live="polite"></p>
-      <div class="grid" id="grid"></div>
+      <div id="secs"></div>
     </section>`,
-    after() { drawGrid(cat); }
+    after() { drawGrid(S.scope); }
   };
 }
-function drawGrid(cat) {
+function drawGrid(gid) {
   const q = norm(S.q).trim();
-  let items = all().filter((p) => (!cat || p.cat === cat) && (!q || q.split(/\s+/).every((w) => norm([p.nom, p.marque, p.desc, p.formats.join(' '), catName(p.cat)].join(' ')).includes(w))));
+  const match = (p) => !q || q.split(/\s+/).every((w) => norm([p.nom, p.marque, p.desc, p.formats.join(' '), catName(p.cat), groupOf(p.cat)[1]].join(' ')).includes(w));
   const pv = (p) => (unitPrice(p) == null ? Infinity : unitPrice(p));
-  if (S.sort === 'asc') items.sort((a, b) => pv(a) - pv(b));
-  if (S.sort === 'desc') items.sort((a, b) => (pv(b) === Infinity ? -1 : pv(b)) - (pv(a) === Infinity ? -1 : pv(a)));
-  if (S.sort === 'az') items.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-  $('#count').textContent = `${items.length} produit${items.length > 1 ? 's' : ''}${q ? ` pour « ${S.q.trim()} »` : ''}`;
-  $('#grid').innerHTML = items.length ? items.map(card).join('') : `<div class="empty"><span>Aucun produit ne correspond à votre recherche.</span><button class="btn ghost" type="button" id="clearSearch">Effacer la recherche</button></div>`;
+  const order = (items) => {
+    if (S.sort === 'asc') items.sort((a, b) => pv(a) - pv(b));
+    if (S.sort === 'desc') items.sort((a, b) => (pv(b) === Infinity ? -1 : pv(b)) - (pv(a) === Infinity ? -1 : pv(a)));
+    if (S.sort === 'az') items.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+    return items;
+  };
+  const H = gid ? 'h2' : 'h3';
+  let n = 0;
+  const html = GROUPS.filter((g) => !gid || g[0] === gid).map((g) => {
+    const secs = g[3].map((k) => {
+      const items = order(all().filter((p) => p.cat === k && match(p)));
+      n += items.length;
+      if (!items.length) return '';
+      const c = CATS.find((x) => x[0] === k);
+      return `<section class="sec-block" id="sec-${k}" aria-labelledby="t-${k}"><div class="sec-title"><${H} id="t-${k}">${esc(c[1])}</${H}><small>${esc(c[2])}</small></div><div class="grid">${items.map(card).join('')}</div></section>`;
+    }).join('');
+    if (gid || !secs) return secs;
+    return `<div class="grp" id="grp-${g[0]}"><div class="sec-title"><h2>${esc(g[1])}</h2><a class="btn ghost" href="#${g[0]}">Voir ${esc(g[1].toLowerCase())}</a></div>${secs}</div>`;
+  }).join('');
+  $('#count').textContent = `${n} produit${n > 1 ? 's' : ''}${q ? ` pour « ${S.q.trim()} »` : ''}`;
+  $('#secs').innerHTML = n ? html : `<div class="empty"><span>Aucun produit ne correspond à votre recherche.</span><button class="btn ghost" type="button" id="clearSearch">Effacer la recherche</button></div>`;
 }
 function crumbs(items) { return `<nav class="crumbs" aria-label="Fil d’Ariane">${items.filter(Boolean).map((c, i) => (i ? '<span aria-hidden="true">/</span>' : '') + (c[1] ? `<a href="${c[1]}">${esc(c[0])}</a>` : `<span aria-current="page">${esc(c[0])}</span>`)).join('')}</nav>`; }
 
@@ -748,7 +801,7 @@ function vProduct(p) {
   const q = `Bonjour AFANI, je voudrais le prix de : ${p.marque} ${p.nom} (${cur}).`;
   return {
     title: p.nom,
-    html: `<div class="wrap" style="padding-top:24px">${crumbs([['Accueil', '#accueil'], [catName(p.cat), '#' + p.cat], [p.nom, '']])}
+    html: `<div class="wrap" style="padding-top:24px">${crumbs([['Accueil', '#accueil'], [groupOf(p.cat)[1], '#' + groupOf(p.cat)[0]], [catName(p.cat), '#' + p.cat], [p.nom, '']])}
     <div class="pd">
       <div class="gal ${p.imgs.length < 2 ? 'single' : ''}">
         ${p.imgs.length > 1 ? `<div class="thumbs" role="group" aria-label="Photos">${p.imgs.map((k, i) => `<button type="button" data-thumb="${k}" aria-current="${k === main}" aria-label="Photo ${i + 1}"><img src="${pic(k)}" alt=""></button>`).join('')}</div>` : ''}
@@ -917,7 +970,9 @@ function resolve(h) {
   if (!h || h === 'accueil') return ['accueil', vHome];
   if (h === 'offres') return ['offres', vHome];
   if (h === 'boutique') return ['boutique', () => vShop(null)];
-  if (CATS.some((c) => c[0] === h)) return [h, () => vShop(h)];
+  const g = GROUPS.find((x) => x[0] === h);
+  if (g) return [g[0], () => vShop(g[0])];
+  if (CATS.some((c) => c[0] === h)) { const gg = groupOf(h); return [gg[0], () => vShop(gg[0], h)]; }
   if (h.startsWith('p-') && prod(h.slice(2))) return ['produit', () => vProduct(prod(h.slice(2)))];
   const pages = { panier: vCart, commande: vCheckout, contact: vContact, faq: vFaq, 'a-propos': vAbout, 'gestion-afani-7429': vAdmin };  // page du propriétaire, sans lien sur le site
   if (pages[h]) return [h, pages[h]];
@@ -934,11 +989,12 @@ function render(keep) {
   try { out = fn(); } catch (err) { console.error(err); out = vNotFound(); }
   const y = scrollY;
   $('#app').innerHTML = out.html;
-  document.title = out.title ? `${out.title} | AFANI` : 'AFANI | Soins parfumés, vitamines et thés';
-  $$('[data-nav]').forEach((a) => { const on = a.dataset.nav === name || (a.dataset.nav === 'boutique' && (name === 'produit')); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.title = out.title ? `${out.title} | AFANI` : 'AFANI';
+  $$('[data-nav]').forEach((a) => { const on = a.dataset.nav === name || (name === 'produit' && prod(S.pid) && a.dataset.nav === groupOf(prod(S.pid).cat)[0]); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (out.after) out.after();
   if (keep) window.scrollTo(0, y);
   else if (name === 'offres') { const o = $('#offres'); if (o) o.scrollIntoView(); }
+  else if (out.anchor && $('#sec-' + out.anchor)) { $('#sec-' + out.anchor).scrollIntoView(); const t = $('#t-' + out.anchor); if (t && !first) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }
   else { window.scrollTo(0, 0); if (!first) { const t = $('h1', $('#app')); if (t) t.focus({ preventScroll: true }); } }
   updateCount();
 }
@@ -961,7 +1017,7 @@ function openLayer(el) {
   setTimeout(() => { const b = $('.x', el); if (b) b.focus(); }, 40);
 }
 function closeAll() {
-  const any = ['#drawer', '#menu'].map((s) => $(s)).filter((el) => el.classList.contains('on'));
+  const any = [$('#drawer')].filter((el) => el.classList.contains('on'));
   any.forEach((el) => { el.classList.remove('on'); el.setAttribute('inert', ''); });
   $('#scrim').classList.remove('on');
   document.documentElement.style.overflow = '';
@@ -1016,7 +1072,6 @@ document.addEventListener('click', (e) => {
   if ((b = el('[data-dec]'))) { const l = S.cart.find((x) => x.key === b.dataset.dec); if (l) setQty(l.key, l.qty - 1); return; }
   if ((b = el('[data-rm]'))) { setQty(b.dataset.rm, 0); toast('Article retiré.'); return; }
   if (el('[data-open-cart]')) { closeAll(); renderDrawer(); openLayer($('#drawer')); return; }
-  if (el('#openMenu')) { openLayer($('#menu')); return; }
   if (el('[data-close]') || t.id === 'scrim') { closeAll(); return; }
   if (el('#clearSearch')) { S.q = ''; render(true); return; }
   if (el('#clearCart')) { S.cart = []; save(); S.sent = false; updateCount(); renderDrawer(); refreshStockMarks(); render(true); toast('Panier vidé.'); return; }
@@ -1033,8 +1088,8 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t.id === 'q') { S.q = t.value; drawGrid(S.route === 'boutique' ? null : S.route); return; }
-  if (t.id === 'sort') { S.sort = t.value; drawGrid(S.route === 'boutique' ? null : S.route); return; }
+  if (t.id === 'q') { S.q = t.value; drawGrid(S.scope); return; }
+  if (t.id === 'sort') { S.sort = t.value; drawGrid(S.scope); return; }
   if (t.dataset.sel) { S.sel[t.dataset.sel] = t.value; $$(`[data-fmt][data-id="${t.dataset.sel}"]`).forEach((x) => x.setAttribute('aria-checked', String(x.dataset.fmt === t.value))); const p = prod(t.dataset.sel); $$(`[data-pimg="${p.id}"]`).forEach((im) => { im.src = pic(imgFor(p)); }); return; }
   if (t.closest('#orderForm') && t.name) {
     S.client[t.name] = t.value; store.set('client', S.client);
@@ -1057,7 +1112,7 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeAll();
   if (e.key === 'Tab') {
-    const open = [$('#drawer'), $('#menu')].find((x) => x.classList.contains('on'));
+    const open = [$('#drawer')].find((x) => x.classList.contains('on'));
     if (!open) return;
     const items = $$('a[href], button:not([disabled]), input, select, textarea', open).filter((x) => x.offsetParent !== null);
     if (!items.length) return;
@@ -1071,8 +1126,7 @@ window.addEventListener('hashchange', () => { closeAll(); render(); });
    DÉMARRAGE
    ===================================================================== */
 $('#markImg').src = pic('mark');
-$('#menuLinks').innerHTML = [['#boutique', 'La boutique', all().length + ' produits']].concat(CATS.map(([k, n]) => ['#' + k, n, all().filter((p) => p.cat === k).length + ''])).map(([h, l, s]) => `<a href="${h}">${l}<small>${s}</small></a>`).join('');
-$('#footCats').innerHTML = CATS.map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
+$('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Duo et trio']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
 $('#footPay').textContent = 'Paiement : ' + payText() + '.';
 $('#footContact').innerHTML = `Téléphone et WhatsApp :<br><b style="color:var(--ink)">${esc(CONFIG.telephone)}</b><br><a href="${waLink('Bonjour AFANI, ')}" target="_blank" rel="noopener" style="text-decoration:underline">Écrire sur WhatsApp</a>${CONFIG.instagram ? `<br><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
 $('#year').textContent = new Date().getFullYear();
