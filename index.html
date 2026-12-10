@@ -23,8 +23,8 @@
 <meta name="author" content="Mamadou Mansour Diop">
 <meta name="copyright" content="© 2026 Mamadou Mansour Diop">
 <!-- AFANI · Site réalisé par Mamadou Mansour Diop. © 2026 Mamadou Mansour Diop. Tous droits réservés. -->
-<link rel="icon" type="image/png" href="img/icon.png">
-<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="icon" type="image/png" href="img/afani-icone.png">
+<link rel="apple-touch-icon" href="img/afani-icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap">
@@ -525,7 +525,7 @@ const PRODUITS = [
   { id: 'huile-baobab', nom: 'Huile de baobab', marque: 'Optimus.D', cat: 'huiles', pool: 'tout', prix: 3000, formats: ['Flacon 100 ml'], imgs: ['huile-baobab'],
     desc: 'Huile de baobab pour la peau et les cheveux.' }
 ];
-const IMG = {"alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "huile-baobab": "img/huile-baobab.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "logo": "img/logo.webp", "mark": "img/mark.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
+const IMG = {"afani-embleme": "img/afani-embleme.webp", "afani-logo": "img/afani-logo.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "huile-baobab": "img/huile-baobab.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
 
 /* =====================================================================
    OUTILS
@@ -725,7 +725,7 @@ function vHome() {
       <div><div class="eyebrow">À propos</div><h2 id="h-about">AFANI, des essentiels à offrir ou à s’offrir.</h2>
         <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines, des thés et des huiles naturelles.</p>
         <div class="actions"><a class="btn ghost" href="#a-propos">Notre histoire</a><a class="btn ghost" href="#faq">Questions fréquentes</a></div></div>
-      <div class="about-img"><img src="${pic('logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></div></section>`
+      <div class="about-img"><img src="${pic('afani-logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></div></section>`
   };
 }
 function offerHTML() {
@@ -944,7 +944,7 @@ function vAbout() {
         <p>Notre emblème, deux mains entrelacées, dit ce que nous aimons faire : prendre soin, et vous conseiller pour trouver le bon produit ou le bon cadeau.</p>
         <p>AFANI est un revendeur indépendant : nous sélectionnons les produits de marques que vous aimez et vous les proposons avec un service simple, par message.</p>
         <div class="actions"><a class="btn" href="#boutique">Voir la boutique</a><a class="btn ghost" href="#contact">Nous contacter</a></div></div>
-      <div class="about-img"><img src="${pic('logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></section>` };
+      <div class="about-img"><img src="${pic('afani-logo')}" alt="Logo AFANI : deux mains entrelacées dans un ovale illustré de montagnes, de soleil et de feuillages"></div></section>` };
 }
 function vAdmin() {
   const pools = Object.keys(POOLS);
@@ -1129,7 +1129,7 @@ window.addEventListener('hashchange', () => { closeAll(); render(); });
 /* =====================================================================
    DÉMARRAGE
    ===================================================================== */
-$('#markImg').src = pic('mark');
+$('#markImg').src = pic('afani-embleme');
 $('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Unité, duo et trio']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
 $('#footPay').textContent = 'Paiement : ' + payText() + '.';
 $('#footContact').innerHTML = `Téléphone et WhatsApp :<br><b style="color:var(--ink)">${esc(CONFIG.telephone)}</b><br><a href="${waLink('Bonjour AFANI, ')}" target="_blank" rel="noopener" style="text-decoration:underline">Écrire sur WhatsApp</a>${CONFIG.instagram ? `<br><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
