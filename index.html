@@ -447,7 +447,7 @@ const CONFIG = {
 };
 const POOLS = { tout: 'Tous les articles' };
 const CATS = [
-  ['soins-parfumes', 'Brumes et crèmes', ''],
+  ['soins-parfumes', '', ''],          // sans titre : produits affichés directement sous « Soins du corps »
   ['pour-lui', 'Pour lui', 'La gamme The Men’s Shop : crèmes pour le corps et sprays déodorants.'],
   ['savons', 'Savons pour les mains', 'Savons moussants Bath & Body Works et White Barn, 259 ml.'],
   ['nettoyants', 'Gels douche et savons', 'Gels douche Alpen Secrets et savon visage Neutrogena.'],
@@ -547,6 +547,7 @@ const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURICompo
 const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pic = (k) => IMG[k] || '';
 const catName = (k) => (CATS.find((c) => c[0] === k) || [k, k])[1];
+const named = (k) => !!catName(k);
 
 /* modifications du propriétaire (page Gestion), gardées dans ce navigateur */
 let OV = store.get('overrides', { produits: {}, stock: {} });
@@ -709,7 +710,7 @@ function vHome() {
       <div class="section-head"><div><div class="eyebrow">La boutique</div><h2 id="h-cats">Nos rayons</h2></div><a class="btn ghost" href="#boutique">Toute la boutique</a></div>
       <div class="unis">${GROUPS.map((g) => `<article class="uni"><a class="pics" href="#${g[0]}" tabindex="-1" aria-hidden="true">${pics[g[0]].map((k) => `<img src="${pic(k)}" alt="">`).join('')}</a>
         <div class="txt"><h3><a href="#${g[0]}">${esc(g[1])}</a></h3><p>${esc(g[2])}</p>
-          <div class="subs">${g[3].map((k) => `<a href="#${k}">${esc(catName(k))}</a>`).join('')}</div>
+          <div class="subs">${g[3].filter(named).map((k) => `<a href="#${k}">${esc(catName(k))}</a>`).join('')}</div>
           <a class="btn go" href="#${g[0]}">Voir les ${nb(g)} produits</a></div></article>`).join('')}</div>
     </section>
     <section class="wrap section" style="padding-top:0" aria-labelledby="h-coeur">
@@ -754,7 +755,7 @@ function vShop(gid, anchor) {
   S.scope = g ? g[0] : null;
   const title = g ? g[1] : 'La boutique';
   const lead = g ? (g[4] != null ? g[4] : g[2]) : 'Tous nos produits, rangés par univers et par rayon.';
-  const chips = g ? g[3].map((k) => [k, catName(k), all().filter((p) => p.cat === k).length]) : GROUPS.map((x) => [x[0], x[1], all().filter((p) => x[3].includes(p.cat)).length]);
+  const chips = g ? g[3].filter(named).map((k) => [k, catName(k), all().filter((p) => p.cat === k).length]) : GROUPS.map((x) => [x[0], x[1], all().filter((p) => x[3].includes(p.cat)).length]);
   return {
     title, anchor,
     html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], g ? ['La boutique', '#boutique'] : null, [title, '']])}<h1 tabindex="-1">${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ''}</div>
@@ -786,6 +787,7 @@ function drawGrid(gid) {
       n += items.length;
       if (!items.length) return '';
       const c = CATS.find((x) => x[0] === k);
+      if (!c[1]) return `<section class="sec-block" id="sec-${k}" aria-label="${esc(g[1])}"><div class="grid">${items.map(card).join('')}</div></section>`;
       return `<section class="sec-block" id="sec-${k}" aria-labelledby="t-${k}"><div class="sec-title"><${H} id="t-${k}">${esc(c[1])}</${H}>${c[2] ? `<small>${esc(c[2])}</small>` : ''}</div><div class="grid">${items.map(card).join('')}</div></section>`;
     }).join('');
     if (gid || !secs) return secs;
@@ -806,7 +808,7 @@ function vProduct(p) {
   const q = `Bonjour AFANI, je voudrais le prix de : ${p.marque} ${p.nom} (${cur}).`;
   return {
     title: p.nom,
-    html: `<div class="wrap" style="padding-top:24px">${crumbs([['Accueil', '#accueil'], [groupOf(p.cat)[1], '#' + groupOf(p.cat)[0]], [catName(p.cat), '#' + p.cat], [p.nom, '']])}
+    html: `<div class="wrap" style="padding-top:24px">${crumbs([['Accueil', '#accueil'], [groupOf(p.cat)[1], '#' + groupOf(p.cat)[0]], named(p.cat) ? [catName(p.cat), '#' + p.cat] : null, [p.nom, '']])}
     <div class="pd">
       <div class="gal ${p.imgs.length < 2 ? 'single' : ''}">
         ${p.imgs.length > 1 ? `<div class="thumbs" role="group" aria-label="Photos">${p.imgs.map((k, i) => `<button type="button" data-thumb="${k}" aria-current="${k === main}" aria-label="Photo ${i + 1}"><img src="${pic(k)}" alt=""></button>`).join('')}</div>` : ''}
@@ -828,7 +830,7 @@ function vProduct(p) {
         <dl class="spec">
           <div><dt>Marque</dt><dd>${esc(p.marque)}</dd></div>
           <div><dt>Format${p.formats.length > 1 ? 's' : ''}</dt><dd>${p.formats.map(esc).join('<br>')}</dd></div>
-          <div><dt>Rayon</dt><dd><a href="#${p.cat}" style="text-decoration:underline">${esc(catName(p.cat))}</a></dd></div>
+          <div><dt>Rayon</dt><dd><a href="#${p.cat}" style="text-decoration:underline">${esc(catName(p.cat) || groupOf(p.cat)[1])}</a></dd></div>
           <div><dt>Livraison</dt><dd>Livraison ou retrait, frais confirmés sur WhatsApp.</dd></div>
         </dl>
         ${p.note ? `<p class="notice">${esc(p.note)}</p>` : ''}
