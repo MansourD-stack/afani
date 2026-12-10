@@ -436,8 +436,8 @@ const CONFIG = {
   /* Soins Bath & Body Works (hors savons pour les mains) : prix à l'unité, et prix spéciaux dès 2 ou 3 produits */
   lots: { unite: 12500, duo: 23000, trio: 35500 },
   /* Stock disponible par marque (nombre d'articles) */
-  stock: { bbw: 50, neutrogena: 4, alpen: 5, baobab: 1, jamieson: 5, davidstea: 3 },
-  stockFaible: 5,                    // en dessous ou égal : « Plus que N en stock »
+  stock: { bbw: 100, neutrogena: 100, alpen: 100, baobab: 100, jamieson: 100, davidstea: 100 },
+  stockFaible: 0,                    // 0 : pas de décompte affiché, seulement « En stock » ou « Épuisé »
   livraison: [
     { id: 'livraison', nom: 'Livraison', info: 'Frais selon votre quartier, confirmés sur WhatsApp.' },
     { id: 'retrait', nom: 'Retrait', info: 'Lieu et heure convenus sur WhatsApp.' }
