@@ -458,7 +458,7 @@ const CATS = [
 /* Les deux univers de la boutique et leurs rayons */
 const GROUPS = [
   ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles']],
-  ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes']]
+  ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes'], '']  // 5e valeur : texte sous le titre de la page ('' = aucun)
 ];
 const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
 const BBW = 'Bath & Body Works', MEN = 'The Men’s Shop';
@@ -753,11 +753,11 @@ function vShop(gid, anchor) {
   const g = GROUPS.find((x) => x[0] === gid);
   S.scope = g ? g[0] : null;
   const title = g ? g[1] : 'La boutique';
-  const lead = g ? g[2] : 'Tous nos produits, rangés par univers et par rayon.';
+  const lead = g ? (g[4] != null ? g[4] : g[2]) : 'Tous nos produits, rangés par univers et par rayon.';
   const chips = g ? g[3].map((k) => [k, catName(k), all().filter((p) => p.cat === k).length]) : GROUPS.map((x) => [x[0], x[1], all().filter((p) => x[3].includes(p.cat)).length]);
   return {
     title, anchor,
-    html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], g ? ['La boutique', '#boutique'] : null, [title, '']])}<h1 tabindex="-1">${esc(title)}</h1><p>${esc(lead)}</p></div>
+    html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], g ? ['La boutique', '#boutique'] : null, [title, '']])}<h1 tabindex="-1">${esc(title)}</h1>${lead ? `<p>${esc(lead)}</p>` : ''}</div>
     <section class="wrap" style="padding-bottom:60px">
       <div class="tools"><div class="filters" role="navigation" aria-label="${g ? 'Rayons' : 'Univers'}">${chips.map(([k, n, c]) => `<a class="filter" href="#${k}" ${k === anchor ? 'aria-current="page"' : ''}>${esc(n)} <small>${c}</small></a>`).join('')}</div>
         <div class="tools-r"><div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="q">Rechercher</label><input id="q" type="search" placeholder="Rechercher…" value="${esc(S.q)}" autocomplete="off"></div>
