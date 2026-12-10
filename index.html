@@ -457,7 +457,7 @@ const CATS = [
 ];
 /* Les deux univers de la boutique et leurs rayons */
 const GROUPS = [
-  ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles']],
+  ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles'], ''],
   ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes'], '']  // 5e valeur : texte sous le titre de la page ('' = aucun)
 ];
 const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
