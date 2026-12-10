@@ -406,7 +406,7 @@ textarea.inp{min-height:90px;resize:vertical}
     <div class="footer-in">
       <div><strong>AFANI</strong><p>Beauté · soins · bien-être</p><p id="footContact"></p></div>
       <div><h4>Boutique</h4><div id="footCats"></div></div>
-      <div><h4>Commander</h4><p><a href="#panier">Mon panier</a></p><p><a href="#commande">Passer commande</a></p><p><a href="#offres">Duo et trio</a></p><p id="footPay"></p></div>
+      <div><h4>Commander</h4><p><a href="#panier">Mon panier</a></p><p><a href="#commande">Passer commande</a></p><p><a href="#offres">Unité, duo et trio</a></p><p id="footPay"></p></div>
       <div><h4>Aide</h4><p><a href="#faq">Questions fréquentes</a></p><p><a href="#contact">Contact</a></p><p><a href="#a-propos">À propos</a></p></div>
     </div>
     <div class="legal"><span>© <span id="year"></span> AFANI · Mamadou Mansour Diop. Tous droits réservés.</span><span>Revendeur indépendant.</span></div>
@@ -446,7 +446,7 @@ const CONFIG = {
 };
 const POOLS = { bbw: 'Bath & Body Works', neutrogena: 'Neutrogena', alpen: 'Alpen Secrets', baobab: 'Huile de baobab', jamieson: 'Vitamines Jamieson', davidstea: 'Thés DAVIDsTEA' };
 const CATS = [
-  ['soins-parfumes', 'Brumes et crèmes', 'Brumes, crèmes, laits et gels douche Bath & Body Works.'],
+  ['soins-parfumes', 'Brumes et crèmes', ''],
   ['pour-lui', 'Pour lui', 'La gamme The Men’s Shop : crèmes pour le corps et sprays déodorants.'],
   ['savons', 'Savons pour les mains', 'Savons moussants Bath & Body Works et White Barn, 259 ml.'],
   ['nettoyants', 'Gels douche et savons', 'Gels douche Alpen Secrets et savon visage Neutrogena.'],
@@ -785,7 +785,7 @@ function drawGrid(gid) {
       n += items.length;
       if (!items.length) return '';
       const c = CATS.find((x) => x[0] === k);
-      return `<section class="sec-block" id="sec-${k}" aria-labelledby="t-${k}"><div class="sec-title"><${H} id="t-${k}">${esc(c[1])}</${H}><small>${esc(c[2])}</small></div><div class="grid">${items.map(card).join('')}</div></section>`;
+      return `<section class="sec-block" id="sec-${k}" aria-labelledby="t-${k}"><div class="sec-title"><${H} id="t-${k}">${esc(c[1])}</${H}>${c[2] ? `<small>${esc(c[2])}</small>` : ''}</div><div class="grid">${items.map(card).join('')}</div></section>`;
     }).join('');
     if (gid || !secs) return secs;
     return `<div class="grp" id="grp-${g[0]}"><div class="sec-title"><h2>${esc(g[1])}</h2><a class="btn ghost" href="#${g[0]}">Voir ${esc(g[1].toLowerCase())}</a></div>${secs}</div>`;
@@ -1130,7 +1130,7 @@ window.addEventListener('hashchange', () => { closeAll(); render(); });
    DÉMARRAGE
    ===================================================================== */
 $('#markImg').src = pic('mark');
-$('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Duo et trio']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
+$('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Unité, duo et trio']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
 $('#footPay').textContent = 'Paiement : ' + payText() + '.';
 $('#footContact').innerHTML = `Téléphone et WhatsApp :<br><b style="color:var(--ink)">${esc(CONFIG.telephone)}</b><br><a href="${waLink('Bonjour AFANI, ')}" target="_blank" rel="noopener" style="text-decoration:underline">Écrire sur WhatsApp</a>${CONFIG.instagram ? `<br><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
 $('#year').textContent = new Date().getFullYear();
