@@ -453,18 +453,18 @@ const CATS = [
   ['pour-lui', 'Pour lui', 'La gamme The Men’s Shop : crèmes pour le corps et sprays déodorants.'],
   ['savons', 'Savons pour les mains', 'Savons moussants Bath & Body Works et White Barn, 259 ml.'],
   ['nettoyants', 'Gels douche et savons', 'Gels douche Alpen Secrets et savon visage Neutrogena.'],
-  ['vitamines', 'Vitamines', ''],
+  ['complements', 'Compléments alimentaires', ''],
   ['thes', 'Thés et infusions', '']
 ];
 /* Les deux univers de la boutique et leurs rayons */
 const GROUPS = [
   ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche et soin visage.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants'], ''],
-  ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes'], '']  // 5e valeur : texte sous le titre de la page ('' = aucun)
+  ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Compléments alimentaires en stock très limité et thés en feuilles DAVIDsTEA.', ['complements', 'thes'], '']  // 5e valeur : texte sous le titre de la page ('' = aucun)
 ];
+const tagOf = (p) => p.marque || 'Complément alimentaire';
 const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
 const BBW = 'Bath & Body Works', MEN = 'The Men’s Shop';
 const F = { creme: 'Crème pour le corps 226 g', brume: 'Brume parfumée 236 ml', gel: 'Gel douche 295 ml', lait: 'Lait pour le corps 236 ml', spray: 'Spray déodorant 104 g', savon: 'Savon moussant 259 ml' };
-const VIT = 'Complément alimentaire : respectez la dose indiquée sur l’étiquette. Demandez conseil à un professionnel de santé en cas de grossesse, d’allaitement, de traitement en cours ou pour un enfant.';
 /* lot: true = prix Bath & Body Works (unité, duo, trio) ; prix: null = prix sur demande.
    imgs = photos de la fiche ; fimg = photo affichée selon le format choisi. */
 const PRODUITS = [
@@ -508,16 +508,16 @@ const PRODUITS = [
     desc: 'Nettoyant hydratant pour le corps au lait de chèvre et à l’huile d’amande. Sans parabènes.' },
   { id: 'neutrogena', nom: 'Savon transparent pour le visage', marque: 'Neutrogena', cat: 'nettoyants', pool: 'tout', prix: 7500, formats: ['Boîte de 3 × 100 g'], imgs: ['neutrogena'],
     desc: 'Le savon transparent formule originale, non parfumé, pour le visage.' },
-  { id: 'jamieson-citrate-d3', nom: 'Citrate de calcium + D3 250 mg', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['120 caplets'], imgs: ['jamieson-citrate-d3'],
-    desc: 'Citrate de calcium associé à la vitamine D3, formule régulière facile à absorber.', note: VIT },
-  { id: 'jamieson-calcium', nom: 'Calcium Mega Cal 650 mg', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['100 + 20 caplets mini-tab'], imgs: ['jamieson-calcium'],
-    desc: 'Calcium 650 mg en petits caplets faciles à avaler, format prime avec 20 caplets offerts.', note: VIT },
-  { id: 'jamieson-d3', nom: 'Vitamine D3 1 000 UI', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['500 gélules'], imgs: ['jamieson-d3'],
-    desc: 'Vitamine D3 1 000 UI en gélules molles, grand format économique.', note: VIT },
-  { id: 'jamieson-multi-femmes', nom: 'Multi complète Femmes 50+', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['115 caplets'], imgs: ['jamieson-multi-femmes'],
-    desc: 'Multivitamines pour les femmes de 50 ans et plus, avec canneberge, lutéine et magnésium. Un caplet par jour.', note: VIT },
-  { id: 'jamieson-b100', nom: 'Complexe B100 ultra fort', marque: 'Jamieson', cat: 'vitamines', pool: 'tout', prix: null, formats: ['90 + 30 caplets'], imgs: ['jamieson-b100'],
-    desc: 'Complexe de vitamines B à libération prolongée, format prime avec 30 caplets offerts.', note: VIT },
+  { id: 'complement-citrate-d3', nom: 'Citrate de calcium + D3 250 mg', marque: '', cat: 'complements', pool: 'tout', prix: null, formats: ['120 caplets'], imgs: ['complement-citrate-d3'],
+    desc: 'Citrate de calcium associé à la D3, formule régulière facile à absorber.' },
+  { id: 'complement-calcium', nom: 'Calcium Mega Cal 650 mg', marque: '', cat: 'complements', pool: 'tout', prix: null, formats: ['100 + 20 caplets mini-tab'], imgs: ['complement-calcium'],
+    desc: 'Calcium 650 mg en petits caplets faciles à avaler, format prime avec 20 caplets offerts.' },
+  { id: 'complement-d3', nom: 'Complément D3 1 000 UI', marque: '', cat: 'complements', pool: 'tout', prix: null, formats: ['500 gélules'], imgs: ['complement-d3'],
+    desc: 'D3 1 000 UI en gélules molles, grand format économique.' },
+  { id: 'complement-multi-femmes', nom: 'Multi complète Femmes 50+', marque: '', cat: 'complements', pool: 'tout', prix: null, formats: ['115 caplets'], imgs: ['complement-multi-femmes'],
+    desc: 'Formule complète pour les femmes de 50 ans et plus, avec canneberge, lutéine et magnésium. Un caplet par jour.' },
+  { id: 'complement-b100', nom: 'Complexe B100 ultra fort', marque: '', cat: 'complements', pool: 'tout', prix: null, formats: ['90 + 30 caplets'], imgs: ['complement-b100'],
+    desc: 'Complexe B à libération prolongée, format prime avec 30 caplets offerts.' },
   { id: 'valerian-nights', nom: 'Valerian Nights', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de 50 g, environ 20 tasses'], imgs: ['davidstea-valerian'],
     desc: 'Une infusion du soir en feuilles, aux notes gourmandes de caramel et de noix de coco.' },
   { id: 'elephants-memory', nom: 'Elephant’s Memory', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de thé en feuilles'], imgs: ['davidstea-elephant'],
@@ -525,7 +525,7 @@ const PRODUITS = [
   { id: 'blood-orange-boost', nom: 'Blood Orange Boost', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de 50 g'], imgs: ['davidstea-blood-orange'],
     desc: 'Thé vert en feuilles à l’orange sanguine (Super orange sanguine).' }
 ];
-const IMG = {"afani-goutte": "img/afani-goutte.webp", "afani-logo-seve": "img/afani-logo-seve.webp", "afani-nom-clair": "img/afani-nom-clair.webp", "afani-nom": "img/afani-nom.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
+const IMG = {"afani-goutte": "img/afani-goutte.webp", "afani-logo-seve": "img/afani-logo-seve.webp", "afani-nom-clair": "img/afani-nom-clair.webp", "afani-nom": "img/afani-nom.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "complement-b100": "img/complement-b100.webp", "complement-calcium": "img/complement-calcium.webp", "complement-citrate-d3": "img/complement-citrate-d3.webp", "complement-d3": "img/complement-d3.webp", "complement-multi-femmes": "img/complement-multi-femmes.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
 
 /* =====================================================================
    OUTILS
@@ -575,7 +575,8 @@ function stockHTML(p) {
   const n = p.epuise ? 0 : stockOf(p.pool);
   if (n <= 0) return '<span class="stock out">Épuisé</span>';
   if (n <= CONFIG.stockFaible) return `<span class="stock low">${n === 1 ? 'Dernier exemplaire' : `Plus que ${n} en stock`}</span>`;
-  return '<span class="stock">En stock</span>';
+  if (p.cat === 'complements') return '<span class="stock low">Stock très limité</span>';
+  return '';
 }
 const isOut = (p) => p.epuise || stockOf(p.pool) <= 0;
 function lotTotal(n) { const L = CONFIG.lots; return Math.floor(n / 3) * L.trio + (n % 3 === 2 ? L.duo : n % 3 === 1 ? L.unite : 0); }
@@ -654,9 +655,9 @@ function gammeBtn(p) {
 function card(p) {
   const out = isOut(p);
   return `<article class="product" data-pid="${p.id}">
-    <a class="photo" href="#p-${p.id}" aria-label="${esc(p.nom)}">${out ? '<span class="badge out">Épuisé</span>' : p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}<img src="${pic(imgFor(p))}" alt="${esc(p.marque + ' ' + p.nom)}" data-pimg="${p.id}"></a>
+    <a class="photo" href="#p-${p.id}" aria-label="${esc(p.nom)}">${out ? '<span class="badge out">Épuisé</span>' : p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}<img src="${pic(imgFor(p))}" alt="${esc((p.marque + ' ' + p.nom).trim())}" data-pimg="${p.id}"></a>
     <div class="info">
-      <div class="tag">${esc(p.marque)}</div>
+      <div class="tag">${esc(tagOf(p))}</div>
       <h3><a href="#p-${p.id}">${esc(p.nom)}</a></h3>
       <p class="desc">${esc(p.desc)}</p>
       ${formatsHTML(p)}
@@ -669,7 +670,7 @@ function card(p) {
 function rowHTML(l, compact) {
   return `<div class="row">
     <a href="#p-${l.id}"><img src="${pic((l.p.fimg && l.p.fimg[l.format]) || l.p.imgs[0])}" alt=""></a>
-    <div><b><a href="#p-${l.id}">${esc(l.p.nom)}</a></b><small>${esc(l.p.marque)} · ${esc(l.format)}</small>
+    <div><b><a href="#p-${l.id}">${esc(l.p.nom)}</a></b><small>${esc(tagOf(l.p))} · ${esc(l.format)}</small>
       ${compact ? `<small>Quantité : ${l.qty}</small>` : `<div class="row-act"><div class="qty"><button type="button" data-dec="${esc(l.key)}" aria-label="Retirer un ${esc(l.p.nom)}">−</button><span>${l.qty}</span><button type="button" data-inc="${esc(l.key)}" aria-label="Ajouter un ${esc(l.p.nom)}">+</button></div><button class="rm" type="button" data-rm="${esc(l.key)}">Retirer</button></div>`}</div>
     ${l.unit == null ? '<span class="lp ask">Sur demande</span>' : `<span class="lp">${fmt(l.unit * l.qty)}</span>`}
   </div>`;
@@ -691,20 +692,20 @@ const emptyCart = () => `<div class="empty"><span>Votre panier est vide pour le 
 function vHome() {
   const L = CONFIG.lots;
   const coeur = ['into-the-night', 'in-the-stars', 'warm-vanilla-sugar', 'touch-of-gold'].map(prod);
-  const nouveaux = ['valerian-nights', 'blood-orange-boost', 'jamieson-multi-femmes', 'jamieson-d3'].map(prod);
-  const pics = { 'soins-du-corps': ['touch-of-gold', 'alpen-karite'], 'equilibre-et-vitalite': ['jamieson-multi-femmes', 'davidstea-blood-orange'] };
+  const nouveaux = ['valerian-nights', 'blood-orange-boost', 'complement-multi-femmes', 'complement-d3'].map(prod);
+  const pics = { 'soins-du-corps': ['touch-of-gold', 'alpen-karite'], 'equilibre-et-vitalite': ['complement-multi-femmes', 'davidstea-blood-orange'] };
   const nb = (g) => all().filter((p) => g[3].includes(p.cat)).length;
   return {
     title: '',
     html: `<section class="wrap hero" aria-labelledby="h1">
       <div><div class="eyebrow">Soins du corps · Équilibre et vitalité</div>
         <h1 id="h1" tabindex="-1">Prendre soin de soi, naturellement.</h1>
-        <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, vitamines et thés en feuilles : une sélection à offrir ou à s’offrir.</p>
+        <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, compléments alimentaires et thés en feuilles : une sélection à offrir ou à s’offrir.</p>
         <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir les duos et trios</a></div>
         <div class="facts"><span><b>${stockOf('tout')}</b>articles disponibles</span><span><b>${fmt(L.unite)}</b>l’unité Bath &amp; Body Works</span><span><b>WhatsApp</b>commande par message</span></div></div>
       <div class="arch"><img src="${pic('hero')}" alt="Crèmes, lait corps et brumes parfumées Warm Vanilla Sugar, In the Stars et Touch of Gold"><div class="arch-note">Duo ${fmt(L.duo)}<small>Trio ${fmt(L.trio)} · Bath &amp; Body Works</small></div></div>
     </section>
-    <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Vitamines · Thés en feuilles</div>
+    <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Compléments alimentaires · Thés en feuilles</div>
     <section class="wrap section" aria-labelledby="h-cats">
       <div class="section-head"><div><div class="eyebrow">La boutique</div><h2 id="h-cats">Nos rayons</h2></div><a class="btn ghost" href="#boutique">Toute la boutique</a></div>
       <div class="unis">${GROUPS.map((g) => `<article class="uni"><a class="pics" href="#${g[0]}" tabindex="-1" aria-hidden="true">${pics[g[0]].map((k) => `<img src="${pic(k)}" alt="">`).join('')}</a>
@@ -724,7 +725,7 @@ function vHome() {
     ${stepsHTML()}
     <section class="band" aria-labelledby="h-about"><div class="wrap about">
       <div><div class="eyebrow">À propos</div><h2 id="h-about">AFANI, des essentiels à offrir ou à s’offrir.</h2>
-        <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines et des thés.</p>
+        <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des compléments alimentaires et des thés.</p>
         <div class="actions"><a class="btn ghost" href="#a-propos">Notre histoire</a><a class="btn ghost" href="#faq">Questions fréquentes</a></div></div>
       <div class="about-img"><img src="${pic('afani-logo-seve')}" alt="Logo AFANI : une goutte rose avec une jeune pousse verte, le nom AFANI et la mention Beauté et vitalité, sur fond vert"></div></div></section>`
   };
@@ -804,17 +805,17 @@ function vProduct(p) {
   const related = all().filter((x) => x.id !== p.id && x.cat === p.cat).concat(all().filter((x) => x.id !== p.id && x.cat !== p.cat && x.lot === p.lot)).slice(0, 4);
   const out = isOut(p);
   const ask = unitPrice(p) == null;
-  const q = `Bonjour AFANI, je voudrais le prix de : ${p.marque} ${p.nom} (${cur}).`;
+  const q = `Bonjour AFANI, je voudrais le prix de : ${(p.marque + ' ' + p.nom).trim()} (${cur}).`;
   return {
     title: p.nom,
     html: `<div class="wrap" style="padding-top:24px">${crumbs([['Accueil', '#accueil'], [groupOf(p.cat)[1], '#' + groupOf(p.cat)[0]], named(p.cat) ? [catName(p.cat), '#' + p.cat] : null, [p.nom, '']])}
     <div class="pd">
       <div class="gal ${p.imgs.length < 2 ? 'single' : ''}">
         ${p.imgs.length > 1 ? `<div class="thumbs" role="group" aria-label="Photos">${p.imgs.map((k, i) => `<button type="button" data-thumb="${k}" aria-current="${k === main}" aria-label="Photo ${i + 1}"><img src="${pic(k)}" alt=""></button>`).join('')}</div>` : ''}
-        <div class="main-ph"><img id="mainImg" src="${pic(main)}" alt="${esc(p.marque + ' ' + p.nom)}"></div>
+        <div class="main-ph"><img id="mainImg" src="${pic(main)}" alt="${esc((p.marque + ' ' + p.nom).trim())}"></div>
       </div>
       <div class="pi">
-        <div class="tag">${esc(p.marque)}${p.badge ? ` · ${esc(p.badge)}` : ''}</div>
+        <div class="tag">${esc(tagOf(p))}${p.badge ? ` · ${esc(p.badge)}` : ''}</div>
         <h1 tabindex="-1">${esc(p.nom)}</h1>
         <div>${priceText(p)}${p.lot ? `<div class="lot" style="margin-top:6px">Duo ${fmtS(CONFIG.lots.duo)} · Trio ${fmtS(CONFIG.lots.trio)}, toutes gammes Bath &amp; Body Works</div>` : ''}</div>
         ${stockHTML(p)}
@@ -827,7 +828,7 @@ function vProduct(p) {
         ${ask ? `<a class="btn ghost" href="${waLink(q)}" target="_blank" rel="noopener">Demander le prix sur WhatsApp</a>` : ''}
         ${gammeBtn(p)}
         <dl class="spec">
-          <div><dt>Marque</dt><dd>${esc(p.marque)}</dd></div>
+          ${p.marque ? `<div><dt>Marque</dt><dd>${esc(p.marque)}</dd></div>` : ''}
           <div><dt>Format${p.formats.length > 1 ? 's' : ''}</dt><dd>${p.formats.map(esc).join('<br>')}</dd></div>
           <div><dt>Rayon</dt><dd><a href="#${p.cat}" style="text-decoration:underline">${esc(catName(p.cat) || groupOf(p.cat)[1])}</a></dd></div>
           <div><dt>Livraison</dt><dd>Livraison ou retrait, frais confirmés sur WhatsApp.</dd></div>
@@ -855,7 +856,7 @@ function vCart() {
 function orderText(t) {
   const c = S.client;
   const L = ['Bonjour AFANI, je souhaite commander :', ''];
-  t.lines.forEach((l) => L.push(`• ${l.qty} × ${l.p.nom} (${l.p.marque}) : ${l.format}, ${l.unit == null ? 'prix sur demande' : fmt(l.unit * l.qty)}`));
+  t.lines.forEach((l) => L.push(`• ${l.qty} × ${l.p.nom}${l.p.marque ? ` (${l.p.marque})` : ''} : ${l.format}, ${l.unit == null ? 'prix sur demande' : fmt(l.unit * l.qty)}`));
   L.push('', `Sous-total : ${fmt(t.sub)}`);
   if (t.disc) L.push(`Prix ${lotLabel(t)} Bath & Body Works : −${fmt(t.disc)}`);
   L.push(`Total : ${fmt(t.total)} (hors livraison${t.ask.length ? ' et articles à prix sur demande' : ''})`, '');
@@ -928,11 +929,9 @@ function vContact() {
 const FAQ = () => [
   ['Comment passer commande ?', 'Ajoutez vos produits au panier, ouvrez « Mon panier » puis « Passer la commande ». Indiquez votre nom, votre numéro et votre quartier, et envoyez le message WhatsApp préparé pour vous. Nous vous répondons pour confirmer.'],
   ['Comment fonctionnent les prix duo et trio ?', `Chaque brume, crème, lait, gel douche ou soin pour lui Bath & Body Works coûte ${fmt(CONFIG.lots.unite)}. Dès 2 produits, vous payez ${fmt(CONFIG.lots.duo)} les deux, et dès 3 produits ${fmt(CONFIG.lots.trio)} les trois. Le calcul se fait automatiquement dans votre panier, toutes gammes confondues. Les savons pour les mains sont à ${fmt(5000)} l’unité, sans prix duo ni trio.`],
-  ['Pourquoi certains prix sont « sur demande » ?', 'Les prix des vitamines Jamieson varient selon l’arrivage. Ajoutez-les à votre panier ou cliquez sur « Demander le prix » : nous vous répondons avec le prix avant toute validation.'],
+  ['Pourquoi certains prix sont « sur demande » ?', 'Les prix des compléments alimentaires varient selon l’arrivage. Ajoutez-les à votre panier ou cliquez sur « Demander le prix » : nous vous répondons avec le prix avant toute validation.'],
   ['Comment se passe la livraison ?', 'Nous livrons à domicile ou vous pouvez retirer votre commande. Les frais dépendent de votre quartier et sont confirmés avant le paiement.'],
-  ['Quels moyens de paiement acceptez-vous ?', payText() + '.'],
-  ['Les quantités sont-elles limitées ?', 'Oui, le stock disponible est indiqué sur chaque produit et le panier ne peut pas le dépasser. Nous confirmons la disponibilité avant le paiement.'],
-  ['Puis-je prendre des vitamines sans avis médical ?', 'Respectez toujours la dose indiquée sur l’étiquette. En cas de grossesse, d’allaitement, de traitement en cours ou pour un enfant, demandez conseil à un professionnel de santé.']
+  ['Quels moyens de paiement acceptez-vous ?', payText() + '.']
 ];
 function vFaq() {
   return { title: 'Questions fréquentes', html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], ['Questions fréquentes', '']])}<h1 tabindex="-1">Questions fréquentes</h1></div>
@@ -942,8 +941,8 @@ function vFaq() {
 function vAbout() {
   return { title: 'À propos', html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], ['À propos', '']])}<h1 tabindex="-1">À propos d’AFANI</h1></div>
     <section class="wrap about" style="padding-bottom:60px">
-      <div><p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines et des thés en feuilles.</p>
-        <p>Notre emblème, deux mains entrelacées, dit ce que nous aimons faire : prendre soin, et vous conseiller pour trouver le bon produit ou le bon cadeau.</p>
+      <div><p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des compléments alimentaires et des thés en feuilles.</p>
+        <p>Notre emblème, une goutte d’où naît une jeune pousse, dit ce que nous aimons faire : prendre soin, et vous conseiller pour trouver le bon produit ou le bon cadeau.</p>
         <p>AFANI est un revendeur indépendant : nous sélectionnons les produits de marques que vous aimez et vous les proposons avec un service simple, par message.</p>
         <div class="actions"><a class="btn" href="#boutique">Voir la boutique</a><a class="btn ghost" href="#contact">Nous contacter</a></div></div>
       <div class="about-img"><img src="${pic('afani-logo-seve')}" alt="Logo AFANI : une goutte rose avec une jeune pousse verte, le nom AFANI et la mention Beauté et vitalité, sur fond vert"></div></section>` };
@@ -976,6 +975,8 @@ function resolve(h) {
   if (!h || h === 'accueil') return ['accueil', vHome];
   if (h === 'offres') return ['offres', vHome];
   if (h === 'boutique') return ['boutique', () => vShop(null)];
+  if (h === 'vitamines') h = 'complements';
+  if (h.startsWith('p-jamieson-')) h = h.replace('p-jamieson-', 'p-complement-');
   const g = GROUPS.find((x) => x[0] === h);
   if (g) return [g[0], () => vShop(g[0])];
   if (CATS.some((c) => c[0] === h)) { const gg = groupOf(h); return [gg[0], () => vShop(gg[0], h)]; }

@@ -1,7 +1,7 @@
 # AFANI
 
-Boutique en ligne AFANI : soins parfumés Bath & Body Works, savons, gels douche,
-vitamines Jamieson, thés DAVIDsTEA et huile de baobab. Les commandes sont envoyées
+Boutique en ligne AFANI : soins Bath & Body Works, savons, gels douche,
+compléments alimentaires et thés DAVIDsTEA. Les commandes sont envoyées
 sur WhatsApp au +221 77 557 64 46.
 
 Site en ligne : https://mansourd-stack.github.io/afani/
