@@ -442,7 +442,7 @@ const CONFIG = {
   stock: { tout: 100 },              // stock disponible, tous articles confondus (affiché sur l'accueil)
   stockFaible: 0,                    // 0 : pas de décompte affiché, seulement « En stock » ou « Épuisé »
   livraison: [
-    { id: 'livraison', nom: 'Livraison', info: 'Frais selon votre quartier, confirmés sur WhatsApp.' },
+    { id: 'livraison', nom: 'Livraison', info: 'À la charge du client, selon votre quartier.' },
     { id: 'retrait', nom: 'Retrait', info: 'Lieu et heure convenus sur WhatsApp.' }
   ],
   paiements: ['Wave', 'Orange Money', 'Espèces à la livraison']
@@ -682,7 +682,7 @@ function sumHTML(t) {
     ${t.disc ? `<div class="disc"><span>Prix ${lotLabel(t)} Bath &amp; Body Works</span><span class="nowrap">−${fmt(t.disc)}</span></div>` : ''}
     ${t.ask.length ? `<div class="ask"><span>${t.ask.length} article${t.ask.length > 1 ? 's' : ''} à prix sur demande</span><span>À confirmer</span></div>` : ''}
     <div class="tot"><span>Total</span><span class="nowrap">${fmt(t.total)}</span></div>
-    <span class="note">${t.ask.length ? 'Hors articles à prix sur demande. ' : ''}Frais de livraison confirmés sur WhatsApp selon votre quartier.</span></div>`;
+    <span class="note">${t.ask.length ? 'Hors articles à prix sur demande. ' : ''}Livraison à la charge du client, selon votre quartier.</span></div>`;
 }
 const emptyCart = () => `<div class="empty"><span>Votre panier est vide pour le moment.</span><a class="btn" href="#boutique">Découvrir la boutique</a></div>`;
 
@@ -700,7 +700,7 @@ function vHome() {
     html: `<section class="wrap hero" aria-labelledby="h1">
       <div><div class="eyebrow">Soins du corps · Équilibre et vitalité</div>
         <h1 id="h1" tabindex="-1">Prendre soin de soi, naturellement.</h1>
-        <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, compléments alimentaires et thés en feuilles : une sélection à offrir ou à s’offrir.</p>
+        <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, compléments alimentaires et thés en feuilles.</p>
         <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir les duos et trios</a></div>
         <div class="facts"><span><b>${stockOf('tout')}</b>articles disponibles</span><span><b>${fmt(L.unite)}</b>l’unité Bath &amp; Body Works</span><span><b>WhatsApp</b>commande par message</span></div></div>
       <div class="arch"><img src="${pic('hero')}" alt="Crèmes, lait corps et brumes parfumées Warm Vanilla Sugar, In the Stars et Touch of Gold"><div class="arch-note">Duo ${fmt(L.duo)}<small>Trio ${fmt(L.trio)} · Bath &amp; Body Works</small></div></div>
@@ -831,7 +831,7 @@ function vProduct(p) {
           ${p.marque ? `<div><dt>Marque</dt><dd>${esc(p.marque)}</dd></div>` : ''}
           <div><dt>Format${p.formats.length > 1 ? 's' : ''}</dt><dd>${p.formats.map(esc).join('<br>')}</dd></div>
           <div><dt>Rayon</dt><dd><a href="#${p.cat}" style="text-decoration:underline">${esc(catName(p.cat) || groupOf(p.cat)[1])}</a></dd></div>
-          <div><dt>Livraison</dt><dd>Livraison ou retrait, frais confirmés sur WhatsApp.</dd></div>
+          <div><dt>Livraison</dt><dd>À la charge du client, ou retrait sans frais.</dd></div>
         </dl>
         ${p.note ? `<p class="notice">${esc(p.note)}</p>` : ''}
       </div>
@@ -920,18 +920,20 @@ function vContact() {
       <aside class="card-info">
         <div><div class="eyebrow">Téléphone et WhatsApp</div><b>${esc(CONFIG.telephone)}</b></div>
         <div class="actions" style="margin-top:0"><a class="btn green" href="${waLink('Bonjour AFANI, ')}" target="_blank" rel="noopener">Écrire sur WhatsApp</a><a class="btn ghost" href="tel:${esc(CONFIG.telephone.replace(/\s/g, ''))}">Appeler</a></div>
-        <p class="muted" style="margin:0">Paiement : ${esc(payText())}. Livraison ou retrait, frais selon votre quartier.</p>
+        <p class="muted" style="margin:0">Paiement : ${esc(payText())}. Livraison à la charge du client, ou retrait sans frais.</p>
         ${CONFIG.instagram ? `<a class="link" href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}
       </aside>
     </div>`
   };
 }
 const FAQ = () => [
-  ['Comment passer commande ?', 'Ajoutez vos produits au panier, ouvrez « Mon panier » puis « Passer la commande ». Indiquez votre nom, votre numéro et votre quartier, et envoyez le message WhatsApp préparé pour vous. Nous vous répondons pour confirmer.'],
-  ['Comment fonctionnent les prix duo et trio ?', `Chaque brume, crème, lait, gel douche ou soin pour lui Bath & Body Works coûte ${fmt(CONFIG.lots.unite)}. Dès 2 produits, vous payez ${fmt(CONFIG.lots.duo)} les deux, et dès 3 produits ${fmt(CONFIG.lots.trio)} les trois. Le calcul se fait automatiquement dans votre panier, toutes gammes confondues. Les savons pour les mains sont à ${fmt(5000)} l’unité, sans prix duo ni trio.`],
-  ['Pourquoi certains prix sont « sur demande » ?', 'Les prix des compléments alimentaires varient selon l’arrivage. Ajoutez-les à votre panier ou cliquez sur « Demander le prix » : nous vous répondons avec le prix avant toute validation.'],
-  ['Comment se passe la livraison ?', 'Nous livrons à domicile ou vous pouvez retirer votre commande. Les frais de livraison sont à la charge du client : leur montant dépend de votre quartier et vous est confirmé avant le paiement.'],
-  ['Quels moyens de paiement acceptez-vous ?', payText() + '.']
+  ['Comment passer une commande ?', 'Ajoutez vos produits au panier, puis touchez « Passer la commande ». Indiquez votre nom, votre numéro et votre quartier : le site prépare un message WhatsApp avec le détail de vos achats. Envoyez ce message, et nous vous répondons pour confirmer la disponibilité et le montant total à payer.'],
+  ['Combien coûtent les produits Bath & Body Works ?', `Les brumes, crèmes, laits, gels douche et soins pour lui coûtent ${fmt(CONFIG.lots.unite)} l’unité, ${fmt(CONFIG.lots.duo)} les deux et ${fmt(CONFIG.lots.trio)} les trois. Vous pouvez mélanger les parfums et les gammes : le panier applique ces prix tout seul.`],
+  ['Les savons pour les mains ont-ils un prix duo ou trio ?', `Non. Ils sont vendus ${fmt(5000)} l’unité, quelle que soit la quantité.`],
+  ['Pourquoi le prix des compléments alimentaires est-il sur demande ?', 'Leur prix change à chaque arrivage et le stock est très limité. Ajoutez-les au panier ou touchez « Demander le prix » : nous vous donnons le prix du jour avant toute validation.'],
+  ['Qui paie la livraison ?', 'La livraison est à la charge du client. Son prix dépend de votre quartier et s’ajoute au montant de vos produits.'],
+  ['Puis-je récupérer ma commande moi-même ?', 'Oui : choisissez « Retrait » au moment de commander. Vous n’avez alors aucun frais de livraison, et nous convenons ensemble du lieu et de l’heure.'],
+  ['Comment payer ?', 'Par Wave, par Orange Money ou en espèces à la livraison. Le paiement se fait une fois votre commande confirmée.']
 ];
 function vFaq() {
   return { title: 'Questions fréquentes', html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], ['Questions fréquentes', '']])}<h1 tabindex="-1">Questions fréquentes</h1></div>
@@ -975,8 +977,6 @@ function resolve(h) {
   if (!h || h === 'accueil') return ['accueil', vHome];
   if (h === 'offres') return ['offres', vHome];
   if (h === 'boutique') return ['boutique', () => vShop(null)];
-  if (h === 'vitamines') h = 'complements';
-  if (h.startsWith('p-jamieson-')) h = h.replace('p-jamieson-', 'p-complement-');
   const g = GROUPS.find((x) => x[0] === h);
   if (g) return [g[0], () => vShop(g[0])];
   if (CATS.some((c) => c[0] === h)) { const gg = groupOf(h); return [gg[0], () => vShop(gg[0], h)]; }
