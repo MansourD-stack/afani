@@ -454,12 +454,11 @@ const CATS = [
   ['savons', 'Savons pour les mains', 'Savons moussants Bath & Body Works et White Barn, 259 ml.'],
   ['nettoyants', 'Gels douche et savons', 'Gels douche Alpen Secrets et savon visage Neutrogena.'],
   ['vitamines', 'Vitamines', ''],
-  ['thes', 'Thés et infusions', ''],
-  ['huiles', 'Huiles naturelles', 'Huile de baobab pour la peau et les cheveux.']
+  ['thes', 'Thés et infusions', '']
 ];
 /* Les deux univers de la boutique et leurs rayons */
 const GROUPS = [
-  ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche, soin visage et huile de baobab.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants', 'huiles'], ''],
+  ['soins-du-corps', 'Soins du corps', 'Bath & Body Works, savons pour les mains, gels douche et soin visage.', ['soins-parfumes', 'pour-lui', 'savons', 'nettoyants'], ''],
   ['equilibre-et-vitalite', 'Équilibre et vitalité', 'Vitamines Jamieson et thés en feuilles DAVIDsTEA.', ['vitamines', 'thes'], '']  // 5e valeur : texte sous le titre de la page ('' = aucun)
 ];
 const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
@@ -524,11 +523,9 @@ const PRODUITS = [
   { id: 'elephants-memory', nom: 'Elephant’s Memory', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de thé en feuilles'], imgs: ['davidstea-elephant'],
     desc: 'Un thé vert aux notes vives d’agrumes et d’orange sanguine, avec du romarin et une finale florale.' },
   { id: 'blood-orange-boost', nom: 'Blood Orange Boost', marque: 'DAVIDsTEA', cat: 'thes', pool: 'tout', prix: 6500, formats: ['Boîte de 50 g'], imgs: ['davidstea-blood-orange'],
-    desc: 'Thé vert en feuilles à l’orange sanguine (Super orange sanguine).' },
-  { id: 'huile-baobab', nom: 'Huile de baobab', marque: 'Optimus.D', cat: 'huiles', pool: 'tout', prix: 3000, formats: ['Flacon 100 ml'], imgs: ['huile-baobab'],
-    desc: 'Huile de baobab pour la peau et les cheveux.' }
+    desc: 'Thé vert en feuilles à l’orange sanguine (Super orange sanguine).' }
 ];
-const IMG = {"afani-goutte": "img/afani-goutte.webp", "afani-logo-seve": "img/afani-logo-seve.webp", "afani-nom-clair": "img/afani-nom-clair.webp", "afani-nom": "img/afani-nom.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "huile-baobab": "img/huile-baobab.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
+const IMG = {"afani-goutte": "img/afani-goutte.webp", "afani-logo-seve": "img/afani-logo-seve.webp", "afani-nom-clair": "img/afani-nom-clair.webp", "afani-nom": "img/afani-nom.webp", "alpen-karite": "img/alpen-karite.webp", "alpen-lait-chevre": "img/alpen-lait-chevre.webp", "at-the-beach": "img/at-the-beach.webp", "champagne-toast": "img/champagne-toast.webp", "crisp-morning-air": "img/crisp-morning-air.webp", "davidstea-blood-orange": "img/davidstea-blood-orange.webp", "davidstea-elephant": "img/davidstea-elephant.webp", "davidstea-valerian": "img/davidstea-valerian.webp", "hero": "img/hero.webp", "in-the-stars-brume": "img/in-the-stars-brume.webp", "in-the-stars": "img/in-the-stars.webp", "into-orbit": "img/into-orbit.webp", "into-the-night": "img/into-the-night.webp", "jamieson-b100": "img/jamieson-b100.webp", "jamieson-calcium": "img/jamieson-calcium.webp", "jamieson-citrate-d3": "img/jamieson-citrate-d3.webp", "jamieson-d3": "img/jamieson-d3.webp", "jamieson-multi-femmes": "img/jamieson-multi-femmes.webp", "lavender-bergamot": "img/lavender-bergamot.webp", "neutrogena": "img/neutrogena.webp", "noir": "img/noir.webp", "snow-day-snuggles": "img/snow-day-snuggles.webp", "summer-in-amalfi": "img/summer-in-amalfi.webp", "touch-of-gold-brume": "img/touch-of-gold-brume.webp", "touch-of-gold-creme": "img/touch-of-gold-creme.webp", "touch-of-gold": "img/touch-of-gold.webp", "twisted-peppermint": "img/twisted-peppermint.webp", "vanilla-birch": "img/vanilla-birch.webp", "vanilla-noir": "img/vanilla-noir.webp", "warm-vanilla-sugar": "img/warm-vanilla-sugar.webp", "whiskey-reserve": "img/whiskey-reserve.webp", "winter-candy-apple": "img/winter-candy-apple.webp", "wvs-creme-2": "img/wvs-creme-2.webp", "wvs-creme": "img/wvs-creme.webp", "wvs-lait": "img/wvs-lait.webp"};
 
 /* =====================================================================
    OUTILS
@@ -702,12 +699,12 @@ function vHome() {
     html: `<section class="wrap hero" aria-labelledby="h1">
       <div><div class="eyebrow">Soins du corps · Équilibre et vitalité</div>
         <h1 id="h1" tabindex="-1">Prendre soin de soi, naturellement.</h1>
-        <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, vitamines, thés en feuilles et huile de baobab : une sélection à offrir ou à s’offrir.</p>
+        <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, vitamines et thés en feuilles : une sélection à offrir ou à s’offrir.</p>
         <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir les duos et trios</a></div>
         <div class="facts"><span><b>${stockOf('tout')}</b>articles disponibles</span><span><b>${fmt(L.unite)}</b>l’unité Bath &amp; Body Works</span><span><b>WhatsApp</b>commande par message</span></div></div>
       <div class="arch"><img src="${pic('hero')}" alt="Crèmes, lait corps et brumes parfumées Warm Vanilla Sugar, In the Stars et Touch of Gold"><div class="arch-note">Duo ${fmt(L.duo)}<small>Trio ${fmt(L.trio)} · Bath &amp; Body Works</small></div></div>
     </section>
-    <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Vitamines · Thés en feuilles · Huile de baobab</div>
+    <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Vitamines · Thés en feuilles</div>
     <section class="wrap section" aria-labelledby="h-cats">
       <div class="section-head"><div><div class="eyebrow">La boutique</div><h2 id="h-cats">Nos rayons</h2></div><a class="btn ghost" href="#boutique">Toute la boutique</a></div>
       <div class="unis">${GROUPS.map((g) => `<article class="uni"><a class="pics" href="#${g[0]}" tabindex="-1" aria-hidden="true">${pics[g[0]].map((k) => `<img src="${pic(k)}" alt="">`).join('')}</a>
@@ -727,7 +724,7 @@ function vHome() {
     ${stepsHTML()}
     <section class="band" aria-labelledby="h-about"><div class="wrap about">
       <div><div class="eyebrow">À propos</div><h2 id="h-about">AFANI, des essentiels à offrir ou à s’offrir.</h2>
-        <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines, des thés et des huiles naturelles.</p>
+        <p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines et des thés.</p>
         <div class="actions"><a class="btn ghost" href="#a-propos">Notre histoire</a><a class="btn ghost" href="#faq">Questions fréquentes</a></div></div>
       <div class="about-img"><img src="${pic('afani-logo-seve')}" alt="Logo AFANI : une goutte rose avec une jeune pousse verte, le nom AFANI et la mention Beauté et vitalité, sur fond vert"></div></div></section>`
   };
@@ -945,7 +942,7 @@ function vFaq() {
 function vAbout() {
   return { title: 'À propos', html: `<div class="wrap page-head">${crumbs([['Accueil', '#accueil'], ['À propos', '']])}<h1 tabindex="-1">À propos d’AFANI</h1></div>
     <section class="wrap about" style="padding-bottom:60px">
-      <div><p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines, des thés en feuilles et des huiles naturelles.</p>
+      <div><p>AFANI rassemble des soins que l’on a plaisir à retrouver chaque jour : des parfums gourmands ou frais, des crèmes riches en beurre de karité, des savons doux pour toute la maison, des vitamines et des thés en feuilles.</p>
         <p>Notre emblème, deux mains entrelacées, dit ce que nous aimons faire : prendre soin, et vous conseiller pour trouver le bon produit ou le bon cadeau.</p>
         <p>AFANI est un revendeur indépendant : nous sélectionnons les produits de marques que vous aimez et vous les proposons avec un service simple, par message.</p>
         <div class="actions"><a class="btn" href="#boutique">Voir la boutique</a><a class="btn ghost" href="#contact">Nous contacter</a></div></div>
