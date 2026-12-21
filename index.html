@@ -222,21 +222,6 @@ p{margin:0 0 1em}
 .tier small{color:var(--muted);font-size:12.5px;line-height:1.5}
 .tier em{font-style:normal;color:var(--gold-d);font-weight:800;font-size:12.5px}
 .best-tag{display:block;margin-top:4px;font-size:12px;font-weight:800;color:var(--green-d)}
-.orig{font-size:13px;color:var(--muted);margin-top:2px}
-.rituels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.rituel{background:var(--paper);border:1px solid #eee8df;display:flex;flex-direction:column}
-.rituel .ph{display:block;background:#fff;height:250px;padding:14px;overflow:hidden}
-.rituel .ph img{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
-.rituel .bd{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.rituel h3{font-size:clamp(28px,2.4vw,34px);line-height:1.05}
-.rituel p{color:var(--muted);font-size:14px;margin:0}
-.rituel ul{list-style:none;margin:8px 0 12px;padding:0;border-top:1px solid var(--line)}
-.rituel li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-.rituel li span{display:grid;gap:2px}
-.rituel li small{color:var(--muted);font-size:12.5px}
-.rituel li>b{white-space:nowrap}
-.rituel li.best>b{color:var(--green-d)}
-.rituel .btn{margin-top:auto;align-self:flex-start}
 .band p{color:#5d574c;line-height:1.75}
 
 /* étapes, à propos, FAQ */
@@ -365,7 +350,6 @@ textarea.inp{min-height:90px;resize:vertical}
   .nav::-webkit-scrollbar{display:none}
   .nav a{padding:11px 0}
   .unis{grid-template-columns:1fr}
-  .rituels{grid-template-columns:1fr}
   .uni{grid-template-columns:1fr}
   .uni .pics{min-height:0;padding:16px 24px}
   .uni .pics img{height:170px}
@@ -426,7 +410,7 @@ textarea.inp{min-height:90px;resize:vertical}
     <div class="footer-in">
       <div><strong class="foot-brand"><img id="footDrop" alt="" width="22" height="30"><img id="footName" alt="AFANI" width="80" height="18"></strong><p>Beauté &amp; vitalité</p><p id="footContact"></p></div>
       <div><h4>Boutique</h4><div id="footCats"></div></div>
-      <div><h4>Commander</h4><p><a href="#panier">Mon panier</a></p><p><a href="#commande">Passer commande</a></p><p><a href="#offres">Unité, duo et trio</a></p><p id="footPay"></p></div>
+      <div><h4>Commander</h4><p><a href="#panier">Mon panier</a></p><p><a href="#commande">Passer commande</a></p><p><a href="#offres">Nos offres</a></p><p id="footPay"></p></div>
       <div><h4>Aide</h4><p><a href="#faq">Questions fréquentes</a></p><p><a href="#contact">Contact</a></p><p><a href="#a-propos">À propos</a></p></div>
     </div>
     <div class="legal"><span>© <span id="year"></span> AFANI. Tous droits réservés.</span><span>Revendeur indépendant.</span></div>
@@ -455,6 +439,7 @@ const CONFIG = {
   devise: 'XOF', locale: 'fr-SN',
   /* Soins Bath & Body Works (hors savons pour les mains) : prix à l'unité, et prix spéciaux dès 2 ou 3 produits */
   lots: { unite: 12500, duo: 23000, trio: 35000 },
+  offres: { unite: 'Teranga Soie', duo: 'Baobab Éclat', trio: 'Sahel Doré' },  // noms affichés à la place de unité, duo et trio
   /* Stock disponible par marque (nombre d'articles) */
   stock: { tout: 100 },              // stock disponible, tous articles confondus (affiché sur l'accueil)
   stockFaible: 0,                    // 0 : pas de décompte affiché, seulement « En stock » ou « Épuisé »
@@ -480,21 +465,22 @@ const GROUPS = [
 ];
 const tagOf = (p) => p.marque || 'Complément alimentaire';
 const groupOf = (cat) => GROUPS.find((g) => g[3].includes(cat)) || GROUPS[0];
+const O = CONFIG.offres;
 const BBW = 'Bath & Body Works', MEN = 'The Men’s Shop';
 const F = { creme: 'Crème pour le corps 226 g', brume: 'Brume parfumée 236 ml', gel: 'Gel douche 295 ml', lait: 'Lait pour le corps 236 ml', spray: 'Spray déodorant 104 g', savon: 'Savon moussant 259 ml' };
 /* lot: true = prix Bath & Body Works (unité, duo, trio) ; prix: null = prix sur demande.
    imgs = photos de la fiche ; fimg = photo affichée selon le format choisi. */
 const PRODUITS = [
-  { id: 'into-the-night', nom: 'Into the Night', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, badge: 'Trio complet', formats: [F.creme, F.brume, F.gel], imgs: ['into-the-night'],
+  { id: 'into-the-night', nom: 'Into the Night', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, badge: `${O.trio} complet`, formats: [F.creme, F.brume, F.gel], imgs: ['into-the-night'],
     desc: 'La gamme complète : crème hydratation ultime au beurre de karité et à l’acide hyaluronique, brume parfumée et gel douche.' },
-  { id: 'in-the-stars', nom: 'Baobab Éclat', origine: 'In the Stars', evoque: 'Enraciné dans l’identité sénégalaise, pour une peau lumineuse.', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['in-the-stars', 'in-the-stars-brume'], fimg: { [F.brume]: 'in-the-stars-brume', [F.creme]: 'in-the-stars' },
-    desc: 'Enraciné dans l’identité sénégalaise, pour une peau lumineuse : une brume parfumée et une crème hydratation ultime au beurre de karité et à l’acide hyaluronique.' },
-  { id: 'warm-vanilla-sugar', nom: 'Teranga Soie', origine: 'Warm Vanilla Sugar', evoque: 'L’hospitalité de la teranga et la douceur de la soie, pour un moment chaleureux et luxueux.', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.creme, F.lait], imgs: ['warm-vanilla-sugar', 'wvs-creme', 'wvs-lait', 'wvs-creme-2'], fimg: { [F.creme]: 'wvs-creme', [F.lait]: 'wvs-lait' },
-    desc: 'L’hospitalité de la teranga et la douceur de la soie : une crème hydratation ultime au beurre de karité et à l’acide hyaluronique, ou un lait pour le corps au beurre de karité et à l’huile de coco.', note: 'L’emballage de la crème peut varier selon l’arrivage.' },
-  { id: 'touch-of-gold', nom: 'Sahel Doré', origine: 'Touch of Gold', evoque: 'La chaleur du soleil couchant et la douceur du sable.', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['touch-of-gold', 'touch-of-gold-brume', 'touch-of-gold-creme'], fimg: { [F.brume]: 'touch-of-gold-brume', [F.creme]: 'touch-of-gold-creme' },
-    desc: 'La chaleur du soleil couchant et la douceur du sable : une brume parfumée pour le corps et les cheveux, et une crème hydratation ultime au beurre de karité.' },
+  { id: 'in-the-stars', nom: 'In the Stars', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['in-the-stars', 'in-the-stars-brume'], fimg: { [F.brume]: 'in-the-stars-brume', [F.creme]: 'in-the-stars' },
+    desc: 'Une brume parfumée et une crème pour le corps hydratation ultime, au beurre de karité et à l’acide hyaluronique.' },
+  { id: 'warm-vanilla-sugar', nom: 'Warm Vanilla Sugar', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.creme, F.lait], imgs: ['warm-vanilla-sugar', 'wvs-creme', 'wvs-lait', 'wvs-creme-2'], fimg: { [F.creme]: 'wvs-creme', [F.lait]: 'wvs-lait' },
+    desc: 'Un parfum vanillé et gourmand : crème hydratation ultime au beurre de karité et à l’acide hyaluronique, ou lait pour le corps au beurre de karité et à l’huile de coco.', note: 'L’emballage de la crème peut varier selon l’arrivage.' },
+  { id: 'touch-of-gold', nom: 'Touch of Gold', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['touch-of-gold', 'touch-of-gold-brume', 'touch-of-gold-creme'], fimg: { [F.brume]: 'touch-of-gold-brume', [F.creme]: 'touch-of-gold-creme' },
+    desc: 'Une brume parfumée pour le corps et les cheveux, et une crème hydratation ultime au beurre de karité, dans un habillage doré.' },
   { id: 'summer-in-amalfi', nom: 'Summer in Amalfi', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume, F.creme], imgs: ['summer-in-amalfi'],
-    desc: 'Une brume parfumée et une crème hydratation ultime assorties, pour un duo complet.' },
+    desc: 'Une brume parfumée et une crème hydratation ultime assorties.' },
   { id: 'at-the-beach', nom: 'At the Beach', marque: BBW, cat: 'soins-parfumes', pool: 'tout', lot: true, formats: [F.brume], imgs: ['at-the-beach'],
     desc: 'Une brume parfumée légère, à vaporiser sur la peau tout au long de la journée.' },
   { id: 'vanilla-noir', nom: 'Vanilla Noir', marque: MEN, cat: 'pour-lui', pool: 'tout', lot: true, formats: [F.creme, F.spray], imgs: ['vanilla-noir'],
@@ -606,7 +592,7 @@ function totals() {
   const ask = lines.filter((l) => l.unit == null);
   return { lines, sub, n, disc, trios: Math.floor(n / 3), duo: n % 3 === 2 ? 1 : 0, ask, total: sub - disc, count: lines.reduce((s, l) => s + l.qty, 0) };
 }
-const lotLabel = (t) => [t.trios ? (t.trios > 1 ? `${t.trios} trios` : '1 trio') : '', t.duo ? '1 duo' : ''].filter(Boolean).join(' + ');
+const lotLabel = (t) => [t.trios ? (t.trios > 1 ? `${t.trios} × ${O.trio}` : O.trio) : '', t.duo ? O.duo : ''].filter(Boolean).join(' + ');
 function save() { store.set('cart', S.cart); }
 function add(id, format, qty, silent) {
   const p = prod(id);
@@ -625,8 +611,8 @@ function add(id, format, qty, silent) {
   if (!silent) {
     const t = totals();
     let hint = '';
-    if (p.lot && t.n === 1) hint = ` Un 2e soin Bath & Body Works : duo à ${fmtS(CONFIG.lots.duo)}.`;
-    else if (p.lot && t.n % 3 === 2) hint = ` Un 3e et c’est le trio à ${fmtS(CONFIG.lots.trio)}.`;
+    if (p.lot && t.n === 1) hint = ` Un 2e soin Bath & Body Works : offre ${O.duo} à ${fmtS(CONFIG.lots.duo)}.`;
+    else if (p.lot && t.n % 3 === 2) hint = ` Un 3e et c’est l’offre ${O.trio} à ${fmtS(CONFIG.lots.trio)}.`;
     toast(`${q > 1 ? q + ' × ' : ''}${p.nom} ajouté${q < qty ? ` (stock limité à ${q})` : ''}.${hint}`, true);
   }
   return q;
@@ -667,7 +653,7 @@ function formatsHTML(p) {
 }
 function gammeBtn(p) {
   if (!p.lot || p.formats.length < 2 || isOut(p)) return '';
-  return `<button class="link" type="button" data-gamme="${p.id}">+ ${p.formats.length === 3 ? 'Trio' : 'Duo'} complet · ${fmtS(lotTotal(p.formats.length))}</button>`;
+  return `<button class="link" type="button" data-gamme="${p.id}">+ ${p.formats.length === 3 ? O.trio : O.duo} complet · ${fmtS(lotTotal(p.formats.length))}</button>`;
 }
 function card(p) {
   const out = isOut(p);
@@ -675,11 +661,11 @@ function card(p) {
     <a class="photo" href="#p-${p.id}" aria-label="${esc(p.nom)}">${out ? '<span class="badge out">Épuisé</span>' : p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}<img src="${pic(imgFor(p))}" alt="${esc((p.marque + ' ' + p.nom).trim())}" data-pimg="${p.id}"></a>
     <div class="info">
       <div class="tag">${esc(tagOf(p))}</div>
-      <h3><a href="#p-${p.id}">${esc(p.nom)}</a></h3>${p.origine ? `<div class="orig">${esc(p.origine)}</div>` : ''}
+      <h3><a href="#p-${p.id}">${esc(p.nom)}</a></h3>
       <p class="desc">${esc(p.desc)}</p>
       ${formatsHTML(p)}
       ${stockHTML(p)}
-      <div class="buy"><div class="price-row"><div>${priceText(p)}${p.lot ? `<div class="lot">Duo ${fmtS(CONFIG.lots.duo)} · Trio ${fmtS(CONFIG.lots.trio)}</div>` : ''}</div>
+      <div class="buy"><div class="price-row"><div>${priceText(p)}${p.lot ? `<div class="lot">${O.duo} ${fmtS(CONFIG.lots.duo)} · ${O.trio} ${fmtS(CONFIG.lots.trio)}</div>` : ''}</div>
         <button class="add" type="button" data-add="${p.id}" ${out ? 'disabled' : ''}>${out ? 'Épuisé' : 'Ajouter +'}</button></div>${gammeBtn(p)}</div>
     </div>
   </article>`;
@@ -687,16 +673,16 @@ function card(p) {
 function rowHTML(l, compact) {
   return `<div class="row">
     <a href="#p-${l.id}"><img src="${pic((l.p.fimg && l.p.fimg[l.format]) || l.p.imgs[0])}" alt=""></a>
-    <div><b><a href="#p-${l.id}">${esc(l.p.nom)}</a></b><small>${esc(tagOf(l.p))}${l.p.origine ? ' ' + esc(l.p.origine) : ''} · ${esc(l.format)}</small>
+    <div><b><a href="#p-${l.id}">${esc(l.p.nom)}</a></b><small>${esc(tagOf(l.p))} · ${esc(l.format)}</small>
       ${compact ? `<small>Quantité : ${l.qty}</small>` : `<div class="row-act"><div class="qty"><button type="button" data-dec="${esc(l.key)}" aria-label="Retirer un ${esc(l.p.nom)}">−</button><span>${l.qty}</span><button type="button" data-inc="${esc(l.key)}" aria-label="Ajouter un ${esc(l.p.nom)}">+</button></div><button class="rm" type="button" data-rm="${esc(l.key)}">Retirer</button></div>`}</div>
     ${l.unit == null ? '<span class="lp ask">Sur demande</span>' : `<span class="lp">${fmt(l.unit * l.qty)}</span>`}
   </div>`;
 }
 function sumHTML(t) {
-  const next = t.n === 1 ? `Ajoutez 1 soin Bath &amp; Body Works : le duo est à ${fmtS(CONFIG.lots.duo)}.` : t.n % 3 === 2 ? `Ajoutez 1 soin Bath &amp; Body Works : le trio est à ${fmtS(CONFIG.lots.trio)}.` : '';
+  const next = t.n === 1 ? `Ajoutez 1 soin Bath &amp; Body Works : l’offre ${O.duo} est à ${fmtS(CONFIG.lots.duo)}.` : t.n % 3 === 2 ? `Ajoutez 1 soin Bath &amp; Body Works : l’offre ${O.trio} est à ${fmtS(CONFIG.lots.trio)}.` : '';
   return `${next ? `<div class="nudge">${next}</div>` : ''}<div class="sum">
     <div><span>Sous-total</span><span class="nowrap">${fmt(t.sub)}</span></div>
-    ${t.disc ? `<div class="disc"><span>Prix ${lotLabel(t)} Bath &amp; Body Works</span><span class="nowrap">−${fmt(t.disc)}</span></div>` : ''}
+    ${t.disc ? `<div class="disc"><span>Offre ${lotLabel(t)}</span><span class="nowrap">−${fmt(t.disc)}</span></div>` : ''}
     ${t.ask.length ? `<div class="ask"><span>${t.ask.length} article${t.ask.length > 1 ? 's' : ''} à prix sur demande</span><span>À confirmer</span></div>` : ''}
     <div class="tot"><span>Total</span><span class="nowrap">${fmt(t.total)}</span></div>
     <span class="note">${t.ask.length ? 'Hors articles à prix sur demande. ' : ''}Livraison à la charge du client, selon votre quartier.</span></div>`;
@@ -718,9 +704,9 @@ function vHome() {
       <div><div class="eyebrow">Soins du corps · Équilibre et vitalité</div>
         <h1 id="h1" tabindex="-1">Prendre soin de soi, naturellement.</h1>
         <p>Brumes, crèmes et gels douche parfumés, savons moussants, nettoyants doux, compléments alimentaires et thés en feuilles.</p>
-        <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir les duos et trios</a></div>
-        <div class="facts"><span><b>${stockOf('tout')}</b>articles disponibles</span><span><b>${fmt(L.unite)}</b>l’unité Bath &amp; Body Works</span><span><b>WhatsApp</b>commande par message</span></div></div>
-      <div class="arch"><img src="${pic('hero')}" alt="Crèmes, lait pour le corps et brumes parfumées Teranga Soie, Baobab Éclat et Sahel Doré"><div class="arch-note">Duo ${fmt(L.duo)}<small>Trio ${fmt(L.trio)} · Bath &amp; Body Works</small></div></div>
+        <div class="actions"><a class="btn" href="#boutique">Découvrir la boutique</a><a class="btn ghost" href="#offres">Voir nos offres</a></div>
+        <div class="facts"><span><b>${stockOf('tout')}</b>articles disponibles</span><span><b>${fmt(L.unite)}</b>offre ${O.unite}</span><span><b>WhatsApp</b>commande par message</span></div></div>
+      <div class="arch"><img src="${pic('hero')}" alt="Crèmes, lait corps et brumes parfumées Warm Vanilla Sugar, In the Stars et Touch of Gold"><div class="arch-note">${O.duo} ${fmt(L.duo)}<small>${O.trio} ${fmt(L.trio)} · Bath &amp; Body Works</small></div></div>
     </section>
     <div class="marquee">Brumes parfumées · Crèmes pour le corps · Savons moussants · Compléments alimentaires · Thés en feuilles</div>
     <section class="wrap section" aria-labelledby="h-cats">
@@ -735,7 +721,6 @@ function vHome() {
       <div class="grid">${coeur.map(card).join('')}</div>
     </section>
     ${offerHTML()}
-    ${rituelsHTML()}
     <section class="wrap section" aria-labelledby="h-new">
       <div class="section-head"><div><div class="eyebrow">Nouveau</div><h2 id="h-new">Équilibre et vitalité</h2></div><a class="btn ghost" href="#equilibre-et-vitalite">Voir le rayon</a></div>
       <div class="grid">${nouveaux.map(card).join('')}</div>
@@ -752,31 +737,17 @@ function offerHTML() {
   const L = CONFIG.lots;
   return `<section class="band" id="offres" aria-labelledby="h-offer"><div class="wrap offer">
     <div class="arch"><img src="${pic('into-the-night')}" alt="Crème, brume parfumée et gel douche Into the Night"></div>
-    <div><div class="eyebrow">Bath &amp; Body Works</div><h2 id="h-offer">Duo et trio, à prix doux</h2>
+    <div><div class="eyebrow">Bath &amp; Body Works</div><h2 id="h-offer">Nos offres, à prix doux</h2>
       <div class="tiers">
-        <div class="tier"><span>À l’unité</span><b>${fmt(L.unite)}</b><small>Brume ou crème</small></div>
-        <div class="tier"><span>Duo</span><b>${fmt(L.duo)}</b><small>Brume + crème</small><em>${fmt(2 * L.unite - L.duo)} d’économie, soit ${Math.round(100 * (2 * L.unite - L.duo) / (2 * L.unite))} %</em></div>
-        <div class="tier best"><span>Trio</span><b>${fmt(L.trio)}</b><small>Gel douche + brume + lotion</small><em>${fmt(3 * L.unite - L.trio)} d’économie</em><strong class="best-tag">Le Rituel complet : la meilleure offre</strong></div></div>
-      <p>Le prix duo ou trio s’applique automatiquement dans votre panier dès 2 ou 3 brumes, crèmes, laits, gels douche ou soins pour lui Bath &amp; Body Works, toutes gammes confondues. Les savons pour les mains sont vendus à l’unité.</p>
-      <div class="actions"><a class="btn" href="#soins-parfumes">Composer mon trio</a></div></div></div></section>`;
-}
-const RITUELS = ['touch-of-gold', 'in-the-stars', 'warm-vanilla-sugar'];
-function rituelsHTML() {
-  const L = CONFIG.lots;
-  return `<section class="wrap section" aria-labelledby="h-rituels"><div class="section-head"><div><div class="eyebrow">Bath &amp; Body Works</div><h2 id="h-rituels">Nos rituels</h2></div></div>
-    <div class="rituels">${RITUELS.map(prod).filter(Boolean).map((p) => `<article class="rituel">
-      <a class="ph" href="#p-${p.id}" tabindex="-1" aria-hidden="true"><img src="${pic(p.imgs[0])}" alt=""></a>
-      <div class="bd"><h3><a href="#p-${p.id}">${esc(p.nom)}</a></h3><div class="orig">${esc(p.origine)}</div><p>${esc(p.evoque)}</p>
-        <ul>
-          <li class="best"><span><b>Trio ${esc(p.nom)}</b><small>Gel douche + brume + lotion</small><strong class="best-tag">Le Rituel complet : la meilleure offre</strong></span><b>${fmt(L.trio)}</b></li>
-          <li><span><b>Duo ${esc(p.nom)}</b><small>Brume + crème</small></span><b>${fmt(L.duo)}</b></li>
-          <li><span><b>Unité ${esc(p.nom)}</b><small>Brume ou crème</small></span><b>${fmt(L.unite)}</b></li>
-        </ul>
-        <a class="btn ghost" href="#p-${p.id}">Choisir ${esc(p.nom)}</a></div></article>`).join('')}</div></section>`;
+        <div class="tier"><span>${O.unite}</span><b>${fmt(L.unite)}</b><small>Brume ou crème</small></div>
+        <div class="tier"><span>${O.duo}</span><b>${fmt(L.duo)}</b><small>Brume + crème</small><em>${fmt(2 * L.unite - L.duo)} d’économie, soit ${Math.round(100 * (2 * L.unite - L.duo) / (2 * L.unite))} %</em></div>
+        <div class="tier best"><span>${O.trio}</span><b>${fmt(L.trio)}</b><small>Gel douche + brume + lotion</small><em>${fmt(3 * L.unite - L.trio)} d’économie</em><strong class="best-tag">Le Rituel complet : la meilleure offre</strong></div></div>
+      <p>Les offres ${O.duo} et ${O.trio} s’appliquent automatiquement dans votre panier dès 2 ou 3 brumes, crèmes, laits, gels douche ou soins pour lui Bath &amp; Body Works, toutes gammes confondues. Les savons pour les mains restent à ${fmt(5000)} pièce.</p>
+      <div class="actions"><a class="btn" href="#soins-parfumes">Composer mon ${O.trio}</a></div></div></div></section>`;
 }
 function stepsHTML() {
   return `<section class="wrap section" aria-labelledby="h-order"><div class="section-head"><div><div class="eyebrow">Commander</div><h2 id="h-order">Comment commander</h2></div></div>
-    <ol class="steps"><li><h3>Remplissez votre panier</h3><p>Choisissez vos produits et leur format. Les prix duo et trio sont calculés automatiquement.</p></li>
+    <ol class="steps"><li><h3>Remplissez votre panier</h3><p>Choisissez vos produits et leur format. Les offres ${O.duo} et ${O.trio} sont calculées automatiquement.</p></li>
       <li><h3>Envoyez la commande</h3><p>Indiquez votre nom, votre numéro et votre quartier : le message WhatsApp est prêt, il ne reste qu’à l’envoyer.</p></li>
       <li><h3>Payez et recevez</h3><p>Nous confirmons la disponibilité et les frais de livraison. Paiement : ${esc(payText())}.</p></li></ol></section>`;
 }
@@ -803,7 +774,7 @@ function vShop(gid, anchor) {
 }
 function drawGrid(gid) {
   const q = norm(S.q).trim();
-  const match = (p) => !q || q.split(/\s+/).every((w) => norm([p.nom, p.origine || '', p.marque, p.desc, p.formats.join(' '), catName(p.cat), groupOf(p.cat)[1]].join(' ')).includes(w));
+  const match = (p) => !q || q.split(/\s+/).every((w) => norm([p.nom, p.marque, p.desc, p.formats.join(' '), catName(p.cat), groupOf(p.cat)[1]].join(' ')).includes(w));
   const pv = (p) => (unitPrice(p) == null ? Infinity : unitPrice(p));
   const order = (items) => {
     if (S.sort === 'asc') items.sort((a, b) => pv(a) - pv(b));
@@ -848,8 +819,8 @@ function vProduct(p) {
       </div>
       <div class="pi">
         <div class="tag">${esc(tagOf(p))}${p.badge ? ` · ${esc(p.badge)}` : ''}</div>
-        <h1 tabindex="-1">${esc(p.nom)}</h1>${p.origine ? `<div class="orig">${esc(p.origine)}</div>` : ''}
-        <div>${priceText(p)}${p.lot ? `<div class="lot" style="margin-top:6px">Duo ${fmtS(CONFIG.lots.duo)} · Trio ${fmtS(CONFIG.lots.trio)}, toutes gammes Bath &amp; Body Works</div>` : ''}</div>
+        <h1 tabindex="-1">${esc(p.nom)}</h1>
+        <div>${priceText(p)}${p.lot ? `<div class="lot" style="margin-top:6px">${O.duo} ${fmtS(CONFIG.lots.duo)} · ${O.trio} ${fmtS(CONFIG.lots.trio)}, toutes gammes Bath &amp; Body Works</div>` : ''}</div>
         ${stockHTML(p)}
         <p class="desc">${esc(p.desc)}</p>
         ${p.formats.length > 1 ? `<div class="field"><span class="lbl">Format</span><div class="formats" role="radiogroup" aria-label="Format">${p.formats.map((f) => `<button type="button" class="fmt" role="radio" aria-checked="${f === cur}" data-fmt="${esc(f)}" data-id="${p.id}">${esc(f)}</button>`).join('')}</div></div>` : `<p class="one-fmt">Format : ${esc(p.formats[0])}</p>`}
@@ -888,9 +859,9 @@ function vCart() {
 function orderText(t) {
   const c = S.client;
   const L = ['Bonjour AFANI, je souhaite commander :', ''];
-  t.lines.forEach((l) => L.push(`• ${l.qty} × ${l.p.nom}${l.p.origine ? ` – ${l.p.origine}` : ''}${l.p.marque ? ` (${l.p.marque})` : ''} : ${l.format}, ${l.unit == null ? 'prix sur demande' : fmt(l.unit * l.qty)}`));
+  t.lines.forEach((l) => L.push(`• ${l.qty} × ${l.p.nom}${l.p.marque ? ` (${l.p.marque})` : ''} : ${l.format}, ${l.unit == null ? 'prix sur demande' : fmt(l.unit * l.qty)}`));
   L.push('', `Sous-total : ${fmt(t.sub)}`);
-  if (t.disc) L.push(`Prix ${lotLabel(t)} Bath & Body Works : −${fmt(t.disc)}`);
+  if (t.disc) L.push(`Offre ${lotLabel(t)} : −${fmt(t.disc)}`);
   L.push(`Total : ${fmt(t.total)} (hors livraison${t.ask.length ? ' et articles à prix sur demande' : ''})`, '');
   if (c.nom) L.push(`Nom : ${c.nom}`);
   if (c.tel) L.push(`Téléphone : ${c.tel}`);
@@ -960,8 +931,8 @@ function vContact() {
 }
 const FAQ = () => [
   ['Comment passer une commande ?', 'Ajoutez vos produits au panier, puis touchez « Passer la commande ». Indiquez votre nom, votre numéro et votre quartier : le site prépare un message WhatsApp avec le détail de vos achats. Envoyez ce message, et nous vous répondons pour confirmer la disponibilité et le montant total à payer.'],
-  ['Combien coûtent les produits Bath & Body Works ?', `Les brumes, crèmes, laits, gels douche et soins pour lui coûtent ${fmt(CONFIG.lots.unite)} l’unité, ${fmt(CONFIG.lots.duo)} les deux et ${fmt(CONFIG.lots.trio)} les trois.`],
-  ['Les savons pour les mains ont-ils un prix duo ou trio ?', `Non. Ils sont vendus ${fmt(5000)} l’unité, quelle que soit la quantité.`],
+  ['Combien coûtent les produits Bath & Body Works ?', `Les brumes, crèmes, laits, gels douche et soins pour lui sont proposés en trois offres : ${O.unite}, 1 produit à ${fmt(CONFIG.lots.unite)} ; ${O.duo}, 2 produits à ${fmt(CONFIG.lots.duo)} ; ${O.trio}, 3 produits à ${fmt(CONFIG.lots.trio)}, notre meilleure offre.`],
+  ['Les savons pour les mains entrent-ils dans ces offres ?', `Non. Ils sont vendus ${fmt(5000)} pièce, quelle que soit la quantité.`],
   ['Pourquoi le prix des compléments alimentaires est-il sur demande ?', 'Leur prix change à chaque arrivage et le stock est très limité. Ajoutez-les au panier ou touchez « Demander le prix » : nous vous donnons le prix du jour avant toute validation.'],
   ['Qui paie la livraison ?', 'La livraison est à la charge du client. Son prix dépend de votre quartier et s’ajoute au montant de vos produits.'],
   ['Puis-je récupérer ma commande moi-même ?', 'Oui : choisissez « Retrait » au moment de commander. Vous n’avez alors aucun frais de livraison, et nous convenons ensemble du lieu et de l’heure.'],
@@ -1106,7 +1077,7 @@ document.addEventListener('click', (e) => {
   if ((b = el('[data-add]'))) { add(b.dataset.add, S.sel[b.dataset.add], 1); return; }
   if ((b = el('[data-addp]'))) { const n = add(b.dataset.addp, S.sel[b.dataset.addp], S.qty); if (n) { S.qty = 1; const o = $('#pq'); if (o) o.textContent = 1; } return; }
   if ((b = el('[data-q]'))) { S.qty = Math.max(1, Math.min(99, S.qty + +b.dataset.q)); $('#pq').textContent = S.qty; return; }
-  if ((b = el('[data-gamme]'))) { const p = prod(b.dataset.gamme); if (left(p) < p.formats.length) { toast(`Stock insuffisant pour ajouter toute la gamme ${p.nom}.`); return; } p.formats.forEach((f) => add(p.id, f, 1, true)); toast(`${p.formats.length === 3 ? 'Trio' : 'Duo'} ${p.nom} ajouté : ${fmtS(lotTotal(p.formats.length))}.`, true); return; }
+  if ((b = el('[data-gamme]'))) { const p = prod(b.dataset.gamme); if (left(p) < p.formats.length) { toast(`Stock insuffisant pour ajouter toute la gamme ${p.nom}.`); return; } p.formats.forEach((f) => add(p.id, f, 1, true)); toast(`${p.formats.length === 3 ? O.trio : O.duo} ${p.nom} ajouté : ${fmtS(lotTotal(p.formats.length))}.`, true); return; }
   if ((b = el('[data-inc]'))) { const l = S.cart.find((x) => x.key === b.dataset.inc); if (l) setQty(l.key, l.qty + 1); return; }
   if ((b = el('[data-dec]'))) { const l = S.cart.find((x) => x.key === b.dataset.dec); if (l) setQty(l.key, l.qty - 1); return; }
   if ((b = el('[data-rm]'))) { setQty(b.dataset.rm, 0); toast('Article retiré.'); return; }
@@ -1167,7 +1138,7 @@ window.addEventListener('hashchange', () => { closeAll(); render(); });
 $('#markImg').src = $('#footDrop').src = pic('afani-goutte');
 $('#nameImg').src = pic('afani-nom-clair');
 $('#footName').src = pic('afani-nom');
-$('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Unité, duo et trio']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
+$('#footCats').innerHTML = [['boutique', 'La boutique'], ...GROUPS.map((g) => [g[0], g[1]]), ['offres', 'Nos offres']].map(([k, n]) => `<p><a href="#${k}">${n}</a></p>`).join('');
 $('#footPay').textContent = 'Paiement : ' + payText() + '.';
 $('#footContact').innerHTML = `Téléphone et WhatsApp :<br><b style="color:var(--ink)">${esc(CONFIG.telephone)}</b><br><a href="${waLink('Bonjour AFANI, ')}" target="_blank" rel="noopener" style="text-decoration:underline">Écrire sur WhatsApp</a>${CONFIG.instagram ? `<br><a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ''}`;
 $('#year').textContent = new Date().getFullYear();
