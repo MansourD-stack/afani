@@ -740,7 +740,7 @@ function offerHTML() {
     <div><div class="eyebrow">Bath &amp; Body Works</div><h2 id="h-offer">Nos offres, à prix doux</h2>
       <div class="tiers">
         <div class="tier"><span>${O.unite}</span><b>${fmt(L.unite)}</b><small>Brume ou crème</small></div>
-        <div class="tier"><span>${O.duo}</span><b>${fmt(L.duo)}</b><small>Brume + crème</small><em>${fmt(2 * L.unite - L.duo)} d’économie, soit ${Math.round(100 * (2 * L.unite - L.duo) / (2 * L.unite))} %</em></div>
+        <div class="tier"><span>${O.duo}</span><b>${fmt(L.duo)}</b><small>Brume + crème</small><em>${fmt(2 * L.unite - L.duo)} d’économie</em></div>
         <div class="tier best"><span>${O.trio}</span><b>${fmt(L.trio)}</b><small>Gel douche + brume + lotion</small><em>${fmt(3 * L.unite - L.trio)} d’économie</em><strong class="best-tag">Le Rituel complet : la meilleure offre</strong></div></div>
       <p>Les offres ${O.duo} et ${O.trio} s’appliquent automatiquement dans votre panier dès 2 ou 3 brumes, crèmes, laits, gels douche ou soins pour lui Bath &amp; Body Works, toutes gammes confondues. Les savons pour les mains restent à ${fmt(5000)} pièce.</p>
       <div class="actions"><a class="btn" href="#soins-parfumes">Composer mon ${O.trio}</a></div></div></div></section>`;
